@@ -41,10 +41,13 @@ Outputs go to outputs/f0_control/.
 """
 import argparse
 import csv
+from functools import partial
+import hashlib
 import importlib.util
 import json
 import os
 import sys
+import subprocess
 import time
 from datetime import datetime
 
@@ -55,8 +58,8 @@ import torch
 import transformers
 import yaml
 from c2.probes import Rejected, build_contexts
-from c2.runner import _git_commit, sha256_file
 from c2.tokaudit import token_bytes
+from eas.capture import capture_attention
 from eas.span import SpanNotFound
 from metric_validation import common
 
@@ -85,6 +88,26 @@ CONTROL_PATH = os.path.join(ROOT, "config", "f0_control_stimuli.yaml")
 MASTER_PATH = os.path.join(ROOT, "config", "master_stimuli.yaml")
 DEFAULT_PATH = os.path.join(ROOT, "config", "emoji_stimuli.yaml")
 OUT_ROOT = os.path.join(ROOT, "outputs", "f0_control")
+
+
+def sha256_file(path):
+    """Hash a file without importing the platform-specific general runner."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _git_commit():
+    """Return the current Git commit when this folder is a Git checkout."""
+    try:
+        return subprocess.check_output(
+            ["git", "-C", ROOT, "rev-parse", "HEAD"],
+            text=True,
+        ).strip()
+    except Exception:
+        return None
 
 GROUP_A = "A_smp_pictographs"
 GROUP_E1 = "E1_f0_9f_nonemoji"
@@ -289,7 +312,7 @@ def provisional_read(r_e1, r_e2):
 # ---------------------------------------------------------------------------
 def lead_states(model, first):
     """Hidden states at the lead token, all layers: [n_layers + 1, d_model]."""
-    ids = torch.tensor([first["input_ids"]])
+    ids = torch.tensor([first["input_ids"]], device=next(model.parameters()).device)
     with torch.no_grad():
         out = model(input_ids=ids, output_hidden_states=True, use_cache=False)
     return torch.stack([h[0, first["lead"]] for h in out.hidden_states])
@@ -330,7 +353,7 @@ def fmt(value, digits=3):
     return "n/a" if value is None or (isinstance(value, float) and np.isnan(value)) else f"{value:.{digits}f}"
 
 
-def run(model_key, stimuli_path, slots, limit, device):
+def run(model_key, stimuli_path, slots, limit, device, dtype):
     cfg = load_config()
     if model_key not in cfg:
         raise SystemExit(f"unknown model key {model_key!r}; use 'primary' or 'replication'")
@@ -344,7 +367,8 @@ def run(model_key, stimuli_path, slots, limit, device):
     say = Report()
     t0 = time.time()
 
-    model, tok = frag.mmc.load_model(name, revision=revision, device=device)
+    model, tok = frag.mmc.load_model(name, revision=revision, device=device, dtype=dtype)
+    frag.mmc.capture_attention = partial(capture_attention, device=device)
     contexts = build_contexts(tok)
     first_only = slots == "first"
 
@@ -406,6 +430,7 @@ def run(model_key, stimuli_path, slots, limit, device):
     say(f"   {'grp':<4}{'n':>4}  {'frag_max mean ± SE':>22}  {'06 sink share':>13}  "
         f"{'07 peak_ratio':>13}  {'broad_share':>11}  {'extreme':>7}  class")
     group_means = {}
+    group_classes = {}
     for g in ("A", "E1", "E2"):
         if not by[g]:
             say(f"   {g:<4}{0:>4}  (none)")
@@ -415,6 +440,7 @@ def run(model_key, stimuli_path, slots, limit, device):
         m, se = mean_se([r["frag_max"] for r in by[g]])
         flagged = sum(r["is_sink"] for r in by[g]) / len(by[g])
         nm = ns.condition_metrics(mean_lh, baseline)
+        group_classes[g] = nm["cls"]
         say(f"   {g:<4}{len(by[g]):>4}  {fmt(m):>12} ± {fmt(se):<7}  {flagged:>13.3f}  "
             f"{nm['peak_ratio']:>13.2f}  {nm['broad_share']:>11.3f}  {nm['extreme_count']:>7}  {nm['cls']}")
     say(f"   06 sink share = share of items whose lead beats the baseline on > {common.PASS_BAR:.0%} of heads;")
@@ -459,7 +485,10 @@ def run(model_key, stimuli_path, slots, limit, device):
             for i, r in enumerate(by[g]):
                 r["crossfit_score"] = cf[g][i] if g in cf else float("nan")
     say(f"\n   PROVISIONAL READ (bars not agreed: similar >= {SIMILAR_BAR}, low < {LOW_BAR} of A):")
-    say(f"   {provisional_read(r_e1, r_e2)}")
+    if group_classes.get("A") == "NON-sink":
+        say("   no call: A is classified as NON-sink in this model")
+    else:
+        say(f"   {provisional_read(r_e1, r_e2)}")
 
     # outputs
     os.makedirs(OUT_ROOT, exist_ok=True)
@@ -481,6 +510,7 @@ def run(model_key, stimuli_path, slots, limit, device):
         handle.write("\n".join(say.lines) + "\n")
     manifest = {
         "label": label, "model": name, "revision": revision, "model_key": model_key, "device": device,
+        "dtype": str(dtype),
         "slots": slots, "limit": limit,
         "stimuli": {"file": os.path.relpath(stimuli_path, ROOT), "sha256": sha256_file(stimuli_path)},
         "control": {"file": os.path.relpath(CONTROL_PATH, ROOT), "sha256": sha256_file(CONTROL_PATH),
@@ -504,9 +534,10 @@ def main():
     ap.add_argument("--slots", default="all", choices=["all", "first"])
     ap.add_argument("--limit", type=int, default=None, help="only the first N items of A, E1 and E2")
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--dtype", choices=["float32", "float16"], default="float32")
     a = ap.parse_args()
     path = os.path.join(ROOT, a.stimuli) if a.stimuli and not os.path.isabs(a.stimuli) else a.stimuli
-    run(a.model, path or default_stimuli_path(), a.slots, a.limit, a.device)
+    run(a.model, path or default_stimuli_path(), a.slots, a.limit, a.device, getattr(torch, a.dtype))
 
 
 if __name__ == "__main__":
