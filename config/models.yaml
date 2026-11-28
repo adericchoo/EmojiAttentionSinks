@@ -10,6 +10,26 @@ replication:
   name: Qwen/Qwen2.5-0.5B
   revision: "060db6499f32faf8b98477b0a26969ef7d8b9987"
 
+gpt2:
+  name: openai-community/gpt2
+  revision: "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+
+pythia-2.8b:
+  name: EleutherAI/pythia-2.8b
+  revision: "2a259cdd96a4beb1cdf467512e3904197345f6a9"
+
+opt-125m:
+  name: facebook/opt-125m
+  revision: "27dcfa74d334bc871f3234de431e71c6eeba5dd6"
+
+opt-1.3b:
+  name: facebook/opt-1.3b
+  revision: "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62"
+
+gpt-neo-125m:
+  name: EleutherAI/gpt-neo-125m
+  revision: "21def0189f5705e2521767faed922f1f15e7d7db"
+
 defaults:
   max_tokens: 256 # capture_attention refuses longer sequences (O(L*H*n^2) memory)
   dtype: float32 # keep fp32 for exact, reproducible attention on small models
