@@ -1,0 +1,136 @@
+# Leg 7 — frequency sweep candidates (scripts/13_frequency_sweep.py).
+#
+# These are CANDIDATE characters only. Script 13 tokenises each one in the real
+# probe slot with the model's own tokenizer and decides its fate there:
+#   - FRAGMENTED (span has >1 token)  -> kept; lead = the FIRST span token.
+#   - FULLY MERGED (span is 1 token)  -> reported as "fully merged, no lead
+#                                        fragment"; excluded from the correlation.
+#   - BOUNDARY-CROSSING (no clean slot) -> logged and dropped (SpanNotFound),
+#                                        the same rule that dropped the # / * keycaps.
+# The `bin` and `lead_hint` fields below are the INTENT behind each candidate;
+# the actual lead token and byte-length are whatever the tokenizer produces, and
+# the script tags every row by the real bytes, never by these hints.
+#
+# Axes we want spanned:
+#   byte-length : 4-byte (F0..) / 3-byte (E.. ) / 2-byte (C3, D0/D1, D8/D9)
+#   lead freq   : common prefix (early BPE merge) vs rare prefix (late merge)
+# The clean test is WITHIN a byte-length: common-lead vs rare-lead at equal length.
+
+meta:
+  purpose: >-
+    Does byte-token sink strength track the training frequency of the LEAD
+    byte-token, holding byte-length fixed? Candidates only; the script screens them.
+  note: >-
+    "common" / "rare" are expectations, not assumptions. Many common candidates
+    are expected to fully merge in Pythia (one token, no lead fragment) -- that is
+    itself the high-frequency extreme of the hypothesis, reported separately.
+
+groups:
+
+  # ---- 4-byte, COMMON lead: F0 9F (SMP pictographs / symbols plane) ----
+  four_byte_f0_9f:
+    bin: "4-byte"
+    lead_hint: "F0 9F"
+    expect: "fragments; common lead"
+    items:
+      - {char: "🚀", name: "rocket",            codepoint: "U+1F680"}
+      - {char: "🔥", name: "fire",              codepoint: "U+1F525"}
+      - {char: "🎉", name: "party popper",      codepoint: "U+1F389"}
+      - {char: "🌍", name: "globe europe",      codepoint: "U+1F30D"}
+      - {char: "😀", name: "grinning face",     codepoint: "U+1F600"}
+      - {char: "🁇", name: "domino 03-04",      codepoint: "U+1F047"}
+      - {char: "🜀", name: "alchemical quintessence", codepoint: "U+1F700"}
+
+  # ---- 4-byte, RARE lead: F0 9D (maths / musical) ----
+  four_byte_f0_9d:
+    bin: "4-byte"
+    lead_hint: "F0 9D"
+    expect: "fragments; rare lead"
+    items:
+      - {char: "𝐀", name: "math bold capital A",   codepoint: "U+1D400"}
+      - {char: "𝔄", name: "math fraktur capital A", codepoint: "U+1D504"}
+      - {char: "𝄞", name: "musical symbol g clef",  codepoint: "U+1D11E"}
+      - {char: "𝕏", name: "math double-struck X",   codepoint: "U+1D54F"}
+
+  # ---- 4-byte, RARE lead: F0 A0 (CJK Extension B) ----
+  four_byte_f0_a0:
+    bin: "4-byte"
+    lead_hint: "F0 A0"
+    expect: "fragments; rare lead"
+    items:
+      - {char: "𠀀", name: "cjk ext-b U+20000", codepoint: "U+20000"}
+      - {char: "𠀁", name: "cjk ext-b U+20001", codepoint: "U+20001"}
+      - {char: "𠂊", name: "cjk ext-b U+2008A", codepoint: "U+2008A"}
+
+  # ---- 4-byte, RARE lead: F0 90 (Gothic / Old Italic / Phoenician) ----
+  four_byte_f0_90:
+    bin: "4-byte"
+    lead_hint: "F0 90"
+    expect: "fragments; rare lead"
+    items:
+      - {char: "𐌰", name: "gothic letter ahsa",   codepoint: "U+10330"}
+      - {char: "𐤀", name: "phoenician letter alf", codepoint: "U+10900"}
+      - {char: "𐌀", name: "old italic letter a",   codepoint: "U+10300"}
+
+  # ---- 3-byte, COMMON lead: CJK unified (E4-E9) ----
+  three_byte_cjk_common:
+    bin: "3-byte"
+    lead_hint: "E4-E9"
+    expect: "common; may fully merge"
+    items:
+      - {char: "中", name: "cjk middle",  codepoint: "U+4E2D"}
+      - {char: "的", name: "cjk de",      codepoint: "U+7684"}
+      - {char: "人", name: "cjk person",  codepoint: "U+4EBA"}
+      - {char: "国", name: "cjk country", codepoint: "U+56FD"}
+      - {char: "日", name: "cjk sun",     codepoint: "U+65E5"}
+
+  # ---- 3-byte, COMMON lead: BMP symbols / punctuation (E2) ----
+  three_byte_e2_symbols:
+    bin: "3-byte"
+    lead_hint: "E2"
+    expect: "common; may fully merge"
+    items:
+      - {char: "—", name: "em dash",          codepoint: "U+2014"}
+      - {char: "€", name: "euro sign",        codepoint: "U+20AC"}
+      - {char: "∞", name: "infinity",         codepoint: "U+221E"}
+      - {char: "→", name: "rightwards arrow", codepoint: "U+2192"}
+
+  # ---- 3-byte, RARE lead: E1 blocks (Ethiopic / Cherokee / Runic) ----
+  three_byte_e1_rare:
+    bin: "3-byte"
+    lead_hint: "E1"
+    expect: "fragments; rare lead"
+    items:
+      - {char: "ኀ", name: "ethiopic ha",   codepoint: "U+1200"}
+      - {char: "Ꭰ", name: "cherokee a",    codepoint: "U+13A0"}
+      - {char: "ᚠ", name: "runic fehu",    codepoint: "U+16A0"}
+      - {char: "ᛟ", name: "runic othala",  codepoint: "U+16DF"}
+
+  # ---- 2-byte, lead is a BASE BYTE (constant max frequency by construction) ----
+  two_byte_c3_latin:
+    bin: "2-byte"
+    lead_hint: "C3"
+    expect: "common; may fully merge"
+    items:
+      - {char: "é", name: "latin e acute",  codepoint: "U+00E9"}
+      - {char: "ñ", name: "latin n tilde",  codepoint: "U+00F1"}
+      - {char: "ü", name: "latin u umlaut", codepoint: "U+00FC"}
+      - {char: "ç", name: "latin c cedilla", codepoint: "U+00E7"}
+
+  two_byte_cyrillic:
+    bin: "2-byte"
+    lead_hint: "D0/D1"
+    expect: "common; may fully merge"
+    items:
+      - {char: "а", name: "cyrillic a",  codepoint: "U+0430"}
+      - {char: "я", name: "cyrillic ya", codepoint: "U+044F"}
+      - {char: "ж", name: "cyrillic zhe", codepoint: "U+0436"}
+
+  two_byte_arabic:
+    bin: "2-byte"
+    lead_hint: "D8/D9"
+    expect: "fragments more often; rare-ish"
+    items:
+      - {char: "ا", name: "arabic alef", codepoint: "U+0627"}
+      - {char: "ب", name: "arabic beh",  codepoint: "U+0628"}
+      - {char: "م", name: "arabic meem", codepoint: "U+0645"}
