@@ -14,6 +14,10 @@ gpt2:
   name: openai-community/gpt2
   revision: "607a30d783dfa663caf39e06633721c8d4cfcd7e"
 
+gpt2-medium:
+  name: openai-community/gpt2-medium
+  revision: "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+
 pythia-2.8b:
   name: EleutherAI/pythia-2.8b
   revision: "2a259cdd96a4beb1cdf467512e3904197345f6a9"
