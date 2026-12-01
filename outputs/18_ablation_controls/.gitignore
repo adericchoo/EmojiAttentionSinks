@@ -1,0 +1,3 @@
+# Ablation-controls run artifacts are regenerable; keep them out of git.
+*
+!.gitignore
