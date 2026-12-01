@@ -1,0 +1,3 @@
+# Leg-3 reconciliation run artifacts are regenerable; keep them out of git.
+*
+!.gitignore
