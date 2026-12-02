@@ -5,9 +5,9 @@ what it found. Written so a reader with no prior context can follow it. For the 
 numbers behind every claim, see the per-leg logs under `outputs/` and the shorter
 summaries this document stitches together: `notes/RESULTS_SUMMARY.md` (legs 0–11),
 `RESULTS_SUMMARY.md` (the 14–18 hardening pilots), and the `summary.txt` in each
-`outputs/19_*`…`outputs/25_*` folder (the cross-model and mechanism legs).*
+`outputs/19_*`…`outputs/26_*` folder (the cross-model and mechanism legs).*
 
-Last updated: 2026-12-01. Covers legs 0–25.
+Last updated: 2026-12-02. Covers legs 0–26, and how each experiment is designed.
 
 ---
 
@@ -83,6 +83,46 @@ With those five facts, here is the whole investigation.
 Each "leg" is one script. They're additive and read-only — no model is ever fine-tuned
 or changed; every leg just measures. Legs are numbered by the script that runs them.
 
+### How every leg is built (read this once)
+
+Almost every leg shares one apparatus; only the twist changes. Understand it once and
+each leg becomes a one-line variation.
+
+**The structured probe.** A *filler* (emoji fragment, word, hex string, punctuation) is
+dropped into a fixed slot inside a long neutral passage:
+
+```
+PREFIX  +  header + "\n"  +  [FILLER]  +  tail + " "  +  CONTINUATION
+         |— identical tokens before —|              |— fixed 64-token "far block" Q after —|
+```
+
+Two deliberate choices make different fillers comparable:
+
+- **The slot starts a new line** (a `"\n"` right before it). A byte-level tokenizer glues
+  a leading *space* onto the first filler token, which would shift the slot's start index
+  from one filler to the next; a newline is always its own token, so the tokens *before*
+  the slot stay byte-identical whatever the filler is — and the emoji's lead stays the
+  clean `[F0 9F]` token the whole study is about. (This is a controlled-probe choice. It
+  is not how emoji usually sit in prose — after a space — but the slot's lead can be made
+  to sink in that form too; that is a separate question, not the measurement here.)
+- **A fixed 64-token "far block" Q** sits a set distance (a 16-token buffer) after the
+  slot. Every condition is scored by the *same* number of "voter" queries, so a one-token
+  word and a three-token emoji are judged on equal footing regardless of span length.
+
+Built by `build_contexts` / `make_probe` (`src/c2/probes.py`); one probe is tokenized,
+captured, and the filler span located and validated by `capture_and_locate` (`scripts/04`).
+
+**The core number — "received attention."** For a target token, sum the attention the
+far-block queries send *back* to it, separately per layer and head → an `[L, H]` grid
+(24×16 = **384** cells on Pythia). `received_attention` (`src/eas/metric_reference.py`)
+does this for a whole span; `fragment_received` (`scripts/05`) does it for a *single*
+token — which becomes essential the moment Leg 2b shows the sink lives in one fragment.
+
+**The sink-head set.** Average the emoji-lead's `[L, H]` grid over stimuli and keep the
+cells where it exceeds **3×** the ordinary-word baseline → the **89-of-384** "sink heads."
+`sink_head_mask` (`scripts/10`) builds it; Legs 5 and 11 reuse this exact set as their
+yardstick.
+
 ### Leg 0 — Does the measurement even work? *(`scripts/02_run_validation.py`)*
 A sanity suite before trusting any number: do the attention weights sum to 1, does the
 causal mask hold (no token attends to the future), are captures deterministic?
@@ -91,6 +131,10 @@ causal mask hold (no token attends to the future), are captures deterministic?
 ### Leg 2 — Emoji vs. its spelled-out meaning *(`scripts/04`)*
 First real test. Put an emoji and the *word* it stands for (🚀 vs "rocket") in the same
 slot, and compare the attention each receives, **averaged over the emoji's tokens**.
+**Design.** The metric is `span_mean_metric` (`scripts/04`): received attention summed
+over the far block and over the span, then divided by the span's token count (M / |S|),
+so a multi-token emoji and a one-token word compare per token. That final division is
+exactly what *hides* the sink — see the next leg.
 
 - **Qwen (whole-token emoji):** emoji gets *more* attention than the word on all 7 pairs
   → a mild sink.
@@ -100,6 +144,10 @@ A puzzle: on the model that shatters emoji, the sink seems to vanish. The next l
 explains why.
 
 ### Leg 2b — Stop averaging; look fragment by fragment *(`scripts/05`)*
+**Design.** Re-score the *same captured passes* at the single-token level with
+`fragment_received`, one `[L, H]` grid per span token (`per_fragment_vector`), and surface
+the hottest one by `frag_max`. No new model run — just a finer reduction of Leg 2's data.
+
 The leg-2 average was **hiding** the effect. When you score each emoji fragment
 *separately* instead of averaging across all of them, Pythia's result **flips**:
 
@@ -111,6 +159,10 @@ The leg-2 average was **hiding** the effect. When you score each emoji fragment
 emoji washes it out.** This reframes everything that follows around `[F0 9F]`.
 
 ### Leg 3 — Which byte, exactly? *(`scripts/06`)*
+**Design.** Decode each fragment back to its raw bytes (`token_bytes`, the inverse of the
+byte-level BPE map) and **bin by the lead byte-token**, not by emoji identity — so the
+question becomes "which *byte* sinks," answerable across many different emoji.
+
 Bin each fragment by its actual raw lead byte-token. Result: the peak attention
 **cleanly localises to `[F0 9F]`**. On Pythia the `[F0 9F]` fragment peaks ~4× an
 ordinary word; other byte leads (`E2…`, etc.) are far weaker.
@@ -121,6 +173,12 @@ correct description is **narrow and peaked, not broad** — a distinction the ne
 makes precise.
 
 ### Leg 3b — Narrow spike vs. broad hum *(`scripts/07`)*
+**Design.** `condition_metrics` scores each condition on two independent axes against the
+ordinary-word baseline: **peak_ratio** (hottest-head attention ÷ baseline — how *tall* the
+spike) and **broad_share** (fraction of the 384 heads above baseline — how *wide* it is).
+`classify` then labels it BROAD (wide), NARROW (tall but not wide), or NON-sink. The two
+axes are what separate the emoji sink from the classic first-token sink.
+
 Classifies each condition as BROAD, NARROW, or NON-sink on two axes (how high the peak,
 how many heads).
 
@@ -141,6 +199,12 @@ The classic beginning-of-text sink is known to carry a **shrunken value vector**
 model attends to it but there's nothing useful stored there; it's a no-op dump. Is the
 emoji like that?
 
+**Design.** Attention weights alone can't answer this — you need what the attending heads
+would *read*. A forward hook captures the **value** third of each layer's fused
+query-key-value projection at the `[F0 9F]` position (handling NeoX's fused QKV and Qwen's
+grouped-query `v_proj`), and its norm is compared to an ordinary token's. A small norm =
+drain; a normal norm = real content.
+
 | | beginning-of-text sink | emoji `[F0 9F]` |
 |---|---|---|
 | value size vs an ordinary word | **~0.3** (shrunken ✓) | **~1.0** (normal) |
@@ -152,6 +216,9 @@ classic sink, something *is* stored at the emoji fragment. (Whether the model ac
 ### Leg 4 — Does the emoji *steal* attention from its neighbours? *(`scripts/09`)*
 A sink could work by robbing nearby tokens. Test: insert an emoji and see if a
 neighbouring word loses attention, beyond what inserting *any* same-length junk would do.
+**Design.** The control is **token-count-matched**: the emoji is compared against a filler
+of the *same* number of tokens, so any attention a neighbour loses simply from the
+sequence getting longer is netted out, and only an emoji-*specific* theft survives.
 
 - **Self-sink: strong** — the emoji hoards attention for *itself*.
 - **Theft from the neighbour: essentially none** on Pythia (and only a weak, local
@@ -161,37 +228,77 @@ neighbouring word loses attention, beyond what inserting *any* same-length junk 
 So it's a **self-sink, not a thief.**
 
 ### Leg 5 — The big one: does the sink attention do any *work*? *(`scripts/10`, Pythia only)*
-This is the most striking result. We **block** the attention flowing to the `[F0 9F]`
-token in the 89 sink heads and watch how much worse the model gets at predicting the
-next token (measured as cross-entropy loss; higher = worse).
+This is the most striking result — and the first *causal* leg, so its design matters most.
 
-| intervention | effect on next-token loss | meaning |
-|--------------|--------------------------|---------|
-| **block the sink-head attention to `[F0 9F]`** | **−0.16** (≈ 0, even slightly *helps*) | blocking the sink is a **near-no-op** |
-| block the same amount in random *non-sink* heads | **+1.03** (hurts) | ordinary heads matter *more* |
-| destroy the `[F0 9F]` **value vector** | **+3.85** (hurts a lot) | the value *is* strongly used |
+**The design.** Natural carrier sentences (`CARRIER_TEMPLATES`) place the emoji at the
+start of a new line, so its lead is the clean `[F0 9F]`. The intervention **blocks
+attention flowing *to* the `[F0 9F]` key, in the 89 sink heads only**: each GPT-NeoX
+attention module's `_attn` is rebound to a faithful copy that, just before the softmax,
+sets the `[F0 9F]` key's score to −∞ *for the flagged heads* and renormalizes the row over
+the remaining keys (`edge_masked_softmax`, driven by an `EdgeController`; installed by
+`install_edge_patch`). Nothing else in the model changes. We then measure the change in
+next-token cross-entropy, **split by what is being predicted** (`delta_loss_for_condition`):
+the emoji's own **continuation bytes** vs the **following words** after it — because a
+local-assembly read and a forward "emoji-here" signal would land in different columns.
 
-Read it carefully: **the emoji token genuinely is read** (wrecking its stored value
-badly hurts prediction) — **but the heavy sink-head attention is not where that reading
-happens.** The sink's dramatic long-range pull is **causally near-idle**: you can switch
-it off and the model barely notices. The useful reading is done quietly by ordinary
-local heads.
+Three conditions pin down what the number means:
+- **the ablation** — block `[F0 9F]` in the sink heads.
+- **head-specific control** (`random-head`): block the *same* `[F0 9F]` key, but in a
+  matched count of *random non-sink* heads (`random_nonsink_mask`, averaged over 5 draws).
+  The sink heads must beat this, or they aren't special.
+- **key-specific control** (`ordinary-key`): block an *ordinary following-word* key in the
+  *same* sink heads. If the effect is about `[F0 9F]` specifically, this should do nothing.
+- **robustness** (`mean-ablation`): leave attention untouched but overwrite the `[F0 9F]`
+  **value** vector with an ordinary token's average value (`_neox_value_overwrite_hook`
+  + `mean_value_over_positions`) — the mirror image: same attention, neutered content.
+
+| condition | continuation bytes | following words | meaning |
+|-----------|--------------------|-----------------|---------|
+| **block sink-head attention to `[F0 9F]`** | **−0.16 (±0.61)** | −0.08 | a **near-no-op** (the spread is ~4× the mean → indistinguishable from zero) |
+| random non-sink heads, same key | **+1.03 (±0.38)** | +0.01 | ordinary heads need the key *more* |
+| sink heads, ordinary key | +0.00 | −0.02 | nothing — but there's no sink-head effect for it to be specific *to* |
+| overwrite the `[F0 9F]` value | **+3.85 (±1.23)** | −0.29 | the value's *content* is heavily used |
+
+*(mean (±std) of Δ cross-entropy in nats across 10 stimuli; higher = worse. The brackets
+are the std across stimuli, and they carry the story: a mean small next to a large spread
+is "idle," a mean several times its spread is a real effect.)*
+
+Read it carefully: **the emoji token genuinely is read** (overwriting its value badly
+hurts continuation prediction; even random ordinary heads need its key) — **but the heavy
+sink-head attention is not where that reading happens.** The sink's dramatic long-range
+pull is **causally near-idle**: switch it off and the model barely notices. The useful
+reading is done quietly by ordinary local heads.
 
 ### Leg 11 — Confirming the split from the other side *(`scripts/11`)*
-A clean re-analysis (no intervention) that confirms Leg 5's picture by showing *where*
-the attention to `[F0 9F]` comes from:
+Leg 5 found the split by *intervening*; this leg confirms it by *looking*, with no
+intervention at all.
 
-- **non-sink heads** attend to it **sharply, up close** (reading the emoji's own
-  following bytes — the real work), then drop off.
-- **sink heads** attend to it **broadly and far away** (the idle, long-range pull).
+**The design.** Reuse Leg 5's exact stimuli and sink-head set (`prepare_stimulus`,
+`sink_head_mask`, imported straight from `scripts/10`), run clean forward passes, and for
+every query position *after* the `[F0 9F]` key record each head's attention back to that
+key, tagged by two things (`collect_distance_values`): the **query distance** d = q − k,
+and **whether that head is a sink head**. Averaging over heads and stimuli yields two
+curves — sink vs non-sink attention as a function of distance — plus a region table
+(`collect_region_values`) splitting queries into **continuation-byte** vs
+**following/distant**, so it lines up cell-for-cell with Leg 5's loss split. A
+coefficient-of-variation check across the far bins asks whether the sink's long-range
+attention is *flat* (default "parking") or *structured*.
 
-Two different jobs, two different head groups. The sink heads are the idle ones.
+- **non-sink heads** attend to `[F0 9F]` **sharply, up close** — peaked at the continuation
+  bytes (~0.12 near → ~0.01 far): the real assembly read.
+- **sink heads** attend **broadly and far** (~0.08, roughly uniform across distance): the
+  idle long-range pull.
+
+Two different jobs, two different head groups — and the source-side picture matches the
+causal one exactly. The sink heads are the idle ones.
 
 ### Leg 6 — Is it the *emoji*, or just the `[F0 9F]` token? *(`scripts/12`, pilot)*
 Up to here "emoji" and "`[F0 9F]` fragment" always travel together, so they can't be
 told apart. This leg breaks them apart with non-emoji characters that *also* start with
 `[F0 9F]` (e.g. domino tiles, alchemical symbols) vs. non-emoji 4-byte characters with a
-*different* lead.
+*different* lead. **Design.** Same probe and same received-attention measurement — only
+the *filler* changes, so the lead byte-token is varied while holding "emoji-ness" off,
+cleanly separating the token from the semantics.
 
 On Pythia, attention to the same-lead non-emoji (E1) was **~0.99 of the emoji's**, while
 the different-lead group (E2) was only **~0.30**. **It's the token, not the emoji:
@@ -200,8 +307,11 @@ development pilot, not a finalized result — the control set is still under rev
 other model family tested showed a comparable emoji sink to replicate it on.)*
 
 ### Legs 14–18 — Four ways to attack the "idle sink" story, and whether it survives *(pilots)*
-A skeptical reviewer could challenge Leg 5 four ways. These scripts test each. The story
-mostly **survives and is sharpened**:
+A skeptical reviewer could challenge Leg 5 four ways. Each script is a targeted variant of
+the Leg-5 rig — a different output measure (14), a re-partition of the heads (15), a
+different attention metric (16), a different loss denominator (17), or an added
+compensation/self-attention check (18) — built to break the conclusion if it's fragile.
+The story mostly **survives and is sharpened**:
 
 - **14 — "The heads inject nothing anyway."** *Wrong:* the sink heads *do* push signal
   out through their output weights (even more than ordinary heads). So the emoji is not a
@@ -291,27 +401,62 @@ Pythia's Pile (a weaker learned reflex), and the line-start slot is partly a gen
 position-sink here — so architecture is *not* credited as the sole cause.
 
 ### Leg 24 — Is GPT-2's weak echo real-but-diluted, or mostly position? *(`scripts/24`, pilot)*
-Three diagnostics on the Leg-23 GPT-2 run. **Check 1 (per-head, not mean): the signal is
-narrow+strong, and the mean hid it.** Two heads show byte-vs-word contrast of ~**3.0**,
-about **16× the 0.18 full-set mean** — averaging over 118 sink heads *diluted* them, which
-is why the headline ratio looked weak. **Check 2 (position sweep): the excess survives.**
-Across five injection depths the byte-minus-word excess stays positive and the ratio *rises*
-as the position-floor falls — so the weak ratio was **position compression**, not an absent
-signal. **Check 3 (frequency): unsupported/underpowered.** Only three exposed leads have
-carriers, and the one clear comparison runs *against* the "frequent sinks harder" idea (the
-rare emoji lead out-sinks the common quote lead). **Verdict: the GPT-2 sink is REAL but
-diluted + position-compressed** (not merely a position artifact, not obviously
-Pythia-specific); the "weak-because-emoji-sparse" frequency story is left open.
+**The design.** Leg 23 left GPT-2 ambiguous: a weak 1.57× echo with the positive control
+*under* the power bar. Leg 24 asks whether that weak headline is a **real signal the
+averaging diluted**, or **just the slot** with no byte-specific effect underneath. Three
+diagnostics, all on the *same* gpt2-medium basis — no new model, no new sink set.
+
+- **Check 1 — per-head, not mean.** The headline averages the byte-minus-word contrast
+  over ~118 GPT-2 sink heads; if the effect lives in a couple of heads, that average
+  drowns it. `per_head_sink_contrast` takes the additive contrast (byte received − word
+  received) *per sink-head cell*, sorts it, and compares the **top-3 heads to the full-set
+  mean**. Result: top heads ≈ **3.0**, about **16× the 0.18 mean** — **narrow+strong, and
+  the mean hid it.**
+- **Check 2 — is it just the slot?** A start-of-line slot is a mild magnet whatever sits
+  there. Two moves isolate the byte-specific part: report the **additive excess** (byte −
+  word at the *same* slot, so the shared position baseline cancels), and run a **position
+  sweep** (`POS_SWEEP_TEMPLATES`) injecting the same token progressively deeper, tracking
+  the excess and its ratio to the position floor **P** (a neutral token, "the"). Result:
+  the excess stays positive at every depth and the ratio *rises* as the floor falls — the
+  weak ratio was **position compression**, not an absent signal.
+- **Check 3 — frequency within GPT-2.** If the mechanism were "seen seldom," an exposed
+  lead GPT-2 saw *often* should sink *less* than the rare emoji lead. Result:
+  **underpowered** — only three exposed leads have carriers (needs ≥5), and the one clean
+  comparison runs *against* the "frequent sinks harder" idea (the rare emoji lead out-sinks
+  the common quote lead). Left open — which is what Leg 25 settles.
+
+**Verdict: the GPT-2 sink is REAL but diluted + position-compressed** (not merely a
+position artifact, not obviously Pythia-specific); the frequency story is left open.
 
 ### Leg 25 — The decisive one: *byte-structure* or *rarity*? *(`scripts/25`, pilot)*
 Every byte-token tested is **both** a raw fragment **and** low-frequency, so which property
-drives the sink? The decisive cell is a **rare *complete* word, frequency-matched to the
-byte-token, at the same slot**: if it stays flat while the byte-token sinks → byte-structure;
-if it sinks too → rarity. Two fully independent passes (Pythia powered/mean, GPT-2
-corroboration/peak-head), each deriving its own basis. Care was taken to remove confounds —
-the matched word must be a lowercase, word-initial *complete* word (no capitalization or
-subword-piece artifacts), and F0 9F is noted to be only **mid-frequency**, not an extreme
-rarity.
+drives the sink? These two explanations have never been pulled apart.
+
+**The design.** Introduce a third kind of filler that is low-frequency but *not* a
+fragment — a **rare complete word** — and place all three at the same slot:
+
+| filler | rare? | fragment? | role |
+|--------|-------|-----------|------|
+| byte-token (`F0 9F`) | yes | **yes** | the sink being explained |
+| **rare complete word** | yes | no | the decisive cell |
+| common complete word | no | no | baseline |
+
+If the rare *complete* word stays **flat** while the byte-token sinks → **byte-structure**;
+if it **sinks too** → **rarity**. The frequency match uses a proxy intrinsic to the
+tokenizer: **byte-level BPE assigns token ids roughly in merge/frequency order, so a low id
+≈ frequent and a high id ≈ rare.** So `pick_common_word` takes the smallest-id whole word
+that lands as one token at the slot, and `pick_rare_word` takes the whole word whose id is
+**closest to the byte-token's own id** — matched to its rarity. Each filler's received
+excess over the common word feeds `classify_mechanism`: rare-word excess <33% of the
+byte-token's → byte-structure, ≥66% → rarity, between → partial.
+
+Two guards make it trustworthy. **Independence:** two fully self-contained passes (Pythia
+powered/mean; GPT-2 corroboration read on *peak* heads, because Leg 24 showed its mean is
+position-diluted), each deriving its *own* heads, frequency table, matched words and slot —
+nothing shared, so no verdict can be an artifact of a shared choice. **Confound removal:**
+the rare word must be a lowercase, word-initial *complete* word (`word_lands_as_single_token`
+— no capitalization or subword-piece artifact that would fake a rarity effect), and `F0 9F`
+is flagged as only **mid-frequency**, not an extreme outlier.
 
 | model | byte-token excess | matched rare-word excess | rare ÷ byte | verdict |
 |-------|-------------------|--------------------------|-------------|---------|
@@ -326,6 +471,46 @@ confounded. **Combined read: byte-structure is the primary driver** (the clean, 
 is decisive); a secondary frequency/key-norm contribution in the sequential model is possible
 but not cleanly isolated. So the proximate cause is the **raw byte-fragment structure**, not
 rarity, not meaning, not merging.
+
+### Leg 26 — Does the causal result hold on the token *real text* makes? *(`scripts/26`, Pythia only)*
+Every leg so far — including the big causal one (Leg 5) — measured the **newline-initial**
+clean `[F0 9F]` token. That's a controlled-probe choice (§3, "how every leg is built"), not
+how emoji sit in prose: real text puts an emoji *after a space*, mid-line, and byte-level BPE
+**fuses that space into the lead**, producing a *different* token — `[␣F0 9F]` (id 22692, the
+lead for 8 of the 10 group-A emoji) or `[␣F0 9F 98]` (id 49042, the 😀/😤 family). The clean
+`[F0 9F]` token the whole study is about **never appears** in that form. So: does Leg 5's
+"the sink attention is causally idle" survive on the ecologically-dominant token?
+
+**The design.** Additive and **read-only** — it imports Leg 5 (`scripts/10`) and reuses its
+`EdgeController`, patched GPT-NeoX `_attn`, value-overwrite hook, loss split, controls, and
+intervention validation *unchanged*. The one new piece, `prepare_stimulus_space`, mirrors
+Leg 5's stimulus prep but (a) places the emoji mid-line after a space, and (b) swaps the
+`F0 9F`-only lead guard for a space-merged guard (lead bytes must be `20 F0 9F…`); the record
+shape is identical, so every reused helper runs with `f0_index` = the merged lead. Crucially
+the **sink-head set is re-derived on the merged lead** (the clean lead's 89/384 set was for a
+*different* token), stimuli are **grouped by their observed lead id**, and the largest group
+is the primary pass. Same four conditions as Leg 5, same continuation-vs-following loss split.
+
+| condition (continuation bytes) | **id 22692 (8 emoji)** | clean `[F0 9F]` (Leg 5) |
+|--------------------------------|------------------------|-------------------------|
+| block sink-head attention | **−0.11 (±0.47)** — near-idle | −0.16 |
+| random non-sink heads, same key | +1.22 | +1.03 |
+| sink heads, ordinary key | +0.00 | +0.00 |
+| overwrite the value | **+4.24** | +3.85 |
+
+**Result: REPLICATES.** On the realistic token, blocking the sink-head attention is again a
+near-no-op, the value's content is again heavily used (+4.24), and ordinary heads again need
+the key more (+1.22) — the Leg-5 picture, intact. **The newline construction was not driving
+the idleness.** (The re-derived sink set is *larger* here — **111 of 384** — so the merged
+lead recruits a somewhat broader sink circuit, but it stays just as idle.) The second lead,
+id 49042 (😀/😤), is run as a **separate, honestly underpowered pass**: n = 2, sink-ablation
++0.27 but with std 1.17 — within one standard deviation of zero, so it's reported
+**INCONCLUSIVE**, not forced into a "construction-sensitive" verdict (the auto-read refuses a
+"hurts" call below 3 stimuli or when the mean is inside its own std, matching Legs 21/24).
+
+This closes the ecological-validity gap on the causal side: the study's central causal
+finding is a property of the emoji sink *as it actually appears in text*, not an artifact of
+the line-start probe form.
 
 ---
 
@@ -399,8 +584,12 @@ This matters for anyone citing these results:
   replaced with a clean lowercase complete word. These revisions are kept, not papered over.
 - **Headline numbers must state their denominator.** The dramatic "+3.85" value-ablation
   figure is a narrow, ~20-continuation-byte number; whole-sequence it's +0.23 (Leg 17).
-- **Branch status.** Legs 19–25 (scripts `19`, `20`, `21`, `23`, `24`, `25`) currently live
-  on branch `merged-lead-sweep`, additive and **uncommitted**, pending review. (A
+- **The probe form was validated, not just assumed.** Every leg uses the newline-initial
+  slot; Leg 26 confirmed the Leg-5 *causal* result also holds on the after-a-space token real
+  text produces (id 22692), so the central finding is not an artifact of the probe form. The
+  second merged lead (id 49042, 😀/😤) is only n = 2 and reported **inconclusive**, not forced.
+- **Branch status.** Legs 19–26 (scripts `19`, `20`, `21`, `23`, `24`, `25`, `26`) currently
+  live on branch `merged-lead-sweep`, additive and **uncommitted**, pending review. (A
   `gpt2-medium` entry was added to `config/models.yaml` so Legs 23–25 are reproducible.)
 
 ---
@@ -447,9 +636,9 @@ This matters for anyone citing these results:
   `notes/f0_control_pilot_report_2026-11-29.md`.
 - **Legs 14–18:** `RESULTS_SUMMARY.md` (repo root) and `PROGRESS.md`, with full prints in
   `outputs/14_*` … `outputs/18_*`.
-- **Legs 19–25:** `outputs/19_merged_lead_sweep/`, `outputs/20_leg3_reconciliation/`,
+- **Legs 19–26:** `outputs/19_merged_lead_sweep/`, `outputs/20_leg3_reconciliation/`,
   `outputs/21_second_model/`, `outputs/23_gpt2/`, `outputs/24_gpt2_diagnostics/`,
-  `outputs/25_rarity_dissociation/` (each has a `summary.txt`).
+  `outputs/25_rarity_dissociation/`, `outputs/26_leg5_realistic/` (each has a `summary.txt`).
 - **The scripts themselves** (`scripts/NN_*.py`) each open with a detailed docstring
   explaining exactly what that leg does.
 
@@ -461,6 +650,7 @@ python scripts/10_causal_ablation.py           # Pythia (primary) — the Leg-5 
 python scripts/21_second_model.py replication   # Qwen (replication) — the Leg-21 example
 python scripts/23_gpt2.py gpt2-medium           # GPT-2 architecture test — Leg 23
 python scripts/25_rarity_dissociation.py        # byte-structure vs rarity — Leg 25 (both models)
+python scripts/26_leg5_realistic.py             # causal idleness on the space-merged lead — Leg 26
 ```
 
 *(The GPT-2 legs need `gpt2-medium` in the local model cache; it is pinned in
