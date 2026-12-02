@@ -1,0 +1,44 @@
+
+LEG 27 — KEY GEOMETRY OF THE BYTE-TOKEN SINK  —  EleutherAI/pythia-410m  (gpt_neox)
+does the exposed byte-fragment carry an OUTLIER sink-head KEY NORM that drives a
+context-independent attention, and does key norm order the exposed-lead family?
+
+  F0 9F sink-head set = 89 of 384 cells (received > 3x ordinary baseline); 10 emoji stimuli
+
+STEP 2 — sink-head KEY GEOMETRY by token type (deviation from the ordinary-key centroid,
+          with raw key norm beside it). Deviation is the token-specific signal.
+  token type                           deviation norm   raw key norm
+  ------------------------------------------------------------------
+  BOS (position 0)                            10.8064        43.4131
+  exposed bare unmerged F0 (Linear B U+10000)           8.8228        45.6951
+  continuation bytes                           8.8072            nan
+  exposed per-mille E2 80                      8.7309        45.6865
+  F0 9F lead                                   8.4304        45.7611
+  exposed emoji F0 9F lead (rocket)            8.3969        45.7713
+  exposed CJK full stop E3 80                  7.7038        45.4536
+  rare word 'reset'                            6.4996        45.6934
+  common word 'that'                           6.2705        46.2173
+  following words                              5.4790        45.9619
+
+STEP 3 — context-independence of the sink-head WEIGHT to the F0 9F key across queries
+  F0 9F key : mean sink weight 0.0840, CoV across queries 0.5359
+  ordinary  : mean sink weight 0.0178, CoV across queries 0.2365
+    -> the F0 9F weight is not a clean static anchor by the CoV <= 0.25 bar; read the numbers.
+
+STEP 4 — does sink-head KEY DEVIATION order the exposed family like its SINK STRENGTH?
+    emoji_f0_9f    key-deviation     8.3969   sink-strength     0.8189
+    e2_80          key-deviation     8.7309   sink-strength     0.5586
+    bare_f0        key-deviation     8.8228   sink-strength     0.4614
+    e3_80          key-deviation     7.7038   sink-strength     0.7483
+    Spearman rho(key norm, sink strength) over 4 leads = -0.800
+
+STEP 5 — causal check: scale the F0 9F raw key norm in the sink heads to the ordinary norm
+  mean sink-head weight to F0 9F: clean 0.0840 -> key-norm-scaled 0.1120  (1.33 of clean)
+    -> scaling the key norm does NOT collapse the sink; key norm is not the sole driver.
+
+READ
+  key DEVIATION — F0 9F lead 8.430 vs rare word 6.500 vs common word 6.271; BOS 10.806 vs ordinary 5.479
+  BOS method check (known sink shows elevated key deviation?): YES; byte-fragment elevated over ordinary? YES; dramatic outlier? NO
+  KEY-NORM MECHANISM NOT SUPPORTED: There IS a modest token-specific key-geometry signal — exposed byte-fragments deviate more from the ordinary-key centroid (F0 9F 8.43) than the frequency-matched rare (6.50) or common (6.27) word, and BOS deviates most (10.81), so the probe works. But it is NOT the outlier-key-norm mechanism: the elevation is modest (not a dramatic outlier), the sink-head weight to F0 9F is higher than to an ordinary key (0.084 vs 0.018) yet MORE query-dependent (CoV 0.54 vs 0.24, not a flat anchor), key deviation ANTI-correlates with sink strength across the family (Spearman -0.80), and scaling the raw key norm does not collapse the sink (1.33 of clean). So the graded byte-token sink is not produced by raw key magnitude; its selectivity is a query-side / direction-specific effect.
+
+  Note: raw key norm is dominated by a shared massive-activation component (~uniform across token types), so the token-specific DEVIATION from the ordinary-key centroid is the discriminator; context-independence is read from post-softmax weights, since the pre-softmax score carries that same large offset. Key norm is rotary-invariant.
