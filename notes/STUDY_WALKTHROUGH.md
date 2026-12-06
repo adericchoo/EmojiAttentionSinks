@@ -333,7 +333,12 @@ The story mostly **survives and is sharpened**:
   is a tendency, not a clean partition.
 - **16 — "The whole thing is an illusion of the raw-attention metric."** _No:_ under a
   standard, more careful attention measure the emoji's rank actually **goes up**, not
-  down.
+  down. The measure is Kobayashi et al.'s norm-based attention, which weights each token's
+  raw attention by the value it actually routes into the stream (`A × ‖W_O · v‖`) — so it
+  separates "attended-to" from "contributes." That weighting **demotes** the empty classic
+  BOS sink (shrunken value → near-zero routed signal) while **lifting** the value-carrying
+  `[F0 9F]` (normal value, ~81st → ~88th percentile): two sinks that look alike on a raw
+  heatmap diverge under the better metric.
 - **17 — "That +3.85 value number is inflated."** _Partly fair, and important:_ the
   +3.85 is real but **narrow** — it lives on ~20 low-information continuation bytes.
   Averaged over the whole sentence it's only +0.23. **Any headline must state which
@@ -559,6 +564,28 @@ With those corrections, the result is a **nuanced negative**:
 | context-independence                   | weight to `[F0 9F]` is higher than to an ordinary key (0.084 vs 0.018) but **more** query-dependent (CoV 0.54 vs 0.24) — not a flat anchor |
 | family: key deviation vs sink strength | **Spearman −0.80** — it *anti-*correlates (the bare `F0` deviates most yet sinks least)                                                    |
 | causal: scale key norm → ordinary      | **no collapse** (1.33× of clean)                                                                                                           |
+
+**A closer look at the "context-independence" row**, because it's the most telling and the
+least obvious. A textbook key-norm sink is **content-blind**: _every_ later query attends to it
+by about the same amount, no matter what that query is — a flat parking spot (this is how the
+BOS sink is usually described). The test asks whether attention to `[F0 9F]` is flat like that,
+or _swings_ depending on which query is attending. For each later query, take its post-softmax
+attention weight to the `[F0 9F]` key (averaged over the sink heads); that gives one number per
+query. Then measure how much those numbers **vary across queries** — the coefficient of
+variation, CoV = spread ÷ mean. A low CoV means a flat anchor; a high CoV means the query's
+content decides whether it attends. Against an ordinary following-word key as the contrast:
+
+| key             | mean sink weight it pulls                       | CoV across queries (how much it swings) |
+| --------------- | ----------------------------------------------- | --------------------------------------- |
+| `[F0 9F]`       | **0.084** (more than ordinary — it _is_ a sink) | **0.54**                                |
+| an ordinary key | 0.018                                           | 0.24                                    |
+
+So `[F0 9F]` pulls more attention overall, **but its weight bounces from query to query about
+twice as much as an ordinary token's** — the opposite of the flat, everyone-attends anchor the
+key-norm story needs. (Read off the post-softmax _weights_, not the raw scores, which carry the
+~−1500 offset.) This high query-dependence is actually the first fingerprint of the real
+answer: it's exactly what a **query-side** mechanism produces — different queries align with the
+byte-fragment's direction by different amounts — which is what Leg 28 confirms next.
 
 So there _is_ a real token-specific key-geometry signal — exposed byte-fragments (and BOS)
 sit further from the ordinary-key centroid than ordinary or frequency-matched rare words —
