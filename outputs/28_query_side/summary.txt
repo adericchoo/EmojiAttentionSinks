@@ -1,0 +1,39 @@
+
+LEG 28 — QUERY-SIDE MECHANISM OF THE BYTE-TOKEN SINK  —  EleutherAI/pythia-410m  (gpt_neox)
+do sink-head QUERIES align with the byte-fragment's centered KEY DIRECTION, does that
+alignment explain the family, is it head-specific, and does projecting it out collapse
+the sink? BOS is the key-side contrast.
+
+  F0 9F sink-head set = 89 of 384 cells; 10 emoji stimuli
+
+STEP 1/2 — RAW far-query projection onto a key DIRECTION (mean over heads; fraction of
+           heads with positive mean projection). The projection q.d is the signed score
+           advantage the key gets; a positive sink-head projection = queries seek it.
+  sink heads  -> byte-fragment direction : proj +2.090, frac heads +ve 0.89
+  sink heads  -> rare-word direction      : proj +1.289
+  sink heads  -> random direction         : proj -0.214
+  NON-sink    -> byte-fragment direction  : proj -0.719, frac heads +ve 0.27
+    sink queries seek the byte-fragment direction (proj > rare/random, >60% heads +ve)? YES;  head-specific (more than non-sink)? YES
+
+STEP 3 — does sink-head query ALIGNMENT order the exposed family like its SINK STRENGTH?
+    emoji_f0_9f    query-projection +2.0785   sink-strength   0.8189
+    e2_80          query-projection +1.2417   sink-strength   0.5586
+    bare_f0        query-projection +1.4799   sink-strength   0.4614
+    e3_80          query-projection +2.1177   sink-strength   0.7483
+    Spearman rho(query alignment, sink strength) over 4 leads = 0.600
+
+STEP 4 — BOS contrast: is the classic BOS sink ALSO query-alignment-driven?
+  sink heads -> BOS direction : proj +4.101, frac heads +ve 0.98   (vs byte-fragment proj +2.090, frac 0.89)
+    byte-fragment query-seeking exceeds BOS? NO (YES = two sinks, two mechanisms)
+
+STEP 5 — causal: project the byte-fragment direction OUT of the sink-head far queries
+  mean sink weight to F0 9F : clean 0.0780 -> projected 0.0147 (0.19 of clean)
+  mean sink weight to ordinary key (specificity): clean 0.0194 -> projected 0.0240 (1.24 of clean)
+    projecting the direction out collapses the F0 9F sink (< 0.5)? YES;  and spares the ordinary key? YES
+
+READ
+  descriptive: sink proj +2.090 (frac +ve 0.89) vs rare +1.289, random -0.214, non-sink -0.719; family rho 0.60; BOS proj +4.101
+  causal: projecting the direction out leaves 0.19 of the F0 9F sink while the ordinary key keeps 1.24
+  MECHANISM IDENTIFIED (causal): QUERY-SIDE DIRECTIONAL MATCHING: projecting the byte-fragment's centered key direction out of the sink-head far queries collapses the F0 9F sink to 0.19 of clean while the ordinary key is spared (1.24) — the query's component along that direction causally drives the attraction, the query-side analogue of Leg 27's key-scaling. supported by the descriptive alignment. BOS shows a similar query projection, so this is not cleanly distinct from the classic sink here.
+
+  Note: alignment is measured on centered pre-rotary vectors (rotary touches only 16/64 dims, which encode position, not the content deviation); attention is read from post-softmax weights; the n=4 family correlation is directional, not powered.

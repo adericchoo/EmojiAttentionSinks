@@ -1,0 +1,7 @@
+
+CAUSAL ABLATION OF THE F0 9F SINK  —  Qwen/Qwen2.5-0.5B  (qwen2)
+natural carrier sentences; block attention to the F0 9F key in the sink heads;
+Delta next-token loss split by target: continuation bytes vs following words
+
+  [unsupported] the edge-ablation patch is GPT-NeoX-specific; 'qwen2' is not run.
+  Pin a GPT-NeoX model (e.g. Pythia-2.8b) as the replication entry to use this leg.

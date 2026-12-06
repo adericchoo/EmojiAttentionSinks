@@ -1,0 +1,33 @@
+TABLE 3 ON ONE METRIC — excess-over-baseline share of received attention
+model = EleutherAI/pythia-410m   (sink set, baseline, carriers and lead-token scoring all from leg 25)
+
+  sink-head set = 89 of 384 cells
+
+  reference tokens: byte-token '😀' (id 14931, lead F0 9F); common word ' that'; rare word ' reset'
+  mean_sink: common 0.2302, byte-token 0.7298, rare word 0.2454
+
+  SANITY (reproduce leg 25 before computing anything new):
+    byte excess   = 0.7298 - 0.2302 = 0.4996   (leg 25: 0.4996)
+    rare  excess  = 0.2454 - 0.2302 = 0.0152   (leg 25: 0.0152)
+    rare share    = 0.0152 / 0.4996 = 0.0305   (leg 25: 0.0305)
+    metric matched leg 25? YES
+
+  NEW NUMBERS (same metric):
+    meaning control: 24 of 24 same-lead non-emoji chars landed; mean_sink 0.7468
+    merging control: bare F0 byte from 'Linear B syllable B008 A'; mean_sink 0.4989
+
+  TABLE 3 (one metric: excess-over-baseline share of received attention)
+    control / filler           excess_share   numerator / denominator 
+    meaning (same-lead)        1.0340         0.5166 / 0.4996         
+    merging (bare F0)          0.5378         0.2687 / 0.4996         
+    rarity (matched word)      0.0305         0.0152 / 0.4996         
+
+  VERDICT CHECK (sink if share >= 0.66; flat if < 0.33):
+    meaning sinks? YES   merging sinks? NO   rarity flat? YES
+    *** VERDICT CHANGED on the one metric -- see the shares above; do NOT smooth over. ***
+
+  CAPTION LINE:
+    Metric: excess_share = (mean_sink(filler) - mean_sink(common word)) / (mean_sink(byte-token) - mean_sink(common word)); mean_sink is received attention
+    summed over a fixed 64-token far block, averaged over the carriers, meaned over the
+    89 of 384 F0 9F sink-head cells; common word ' that' is the baseline; byte-token is the clean
+    exposed F0 9F emoji lead '😀'.

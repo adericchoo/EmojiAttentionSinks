@@ -1,0 +1,34 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 5016b226-135d-4561-901d-e39190e41623)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 0f140aec-f311-4bf5-922d-e36d0053f1c2)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: af51ceb1-565b-4566-bd5a-cc6efb17b2a3)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 08725d2f-bb40-4420-9652-32da512c6823)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 392564ad-31cc-4d5d-b452-7337f2699efb)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 7f2f95f6-87ba-410b-aa55-84a0d5d189ce)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+MEANING-MATCHED CONTROL  —  EleutherAI/pythia-410m
+structured probe, fixed far query block; attention scored per span token (M / |S|)
+
+  pair           emoji  |S_e| |S_s|  |Q|   Mpt_emoji  Mpt_spelled       delta   max_emoji  max_spelled
+  ----------------------------------------------------------------------------------------------------
+  thumbs up      👍          3     3   64    0.185724     0.114887    0.070837   17.172440     3.141127
+  rocket         🚀          3     2   64    0.190792     0.205428   -0.014636   17.480896    17.335833
+  fire           🔥          3     1   64    0.190729     0.223081   -0.032352   17.332386    25.507818
+  heart          ❤️         6     1   64    0.082468     0.147035   -0.064567    3.322585     6.840303
+  smiling face   😀          3     3   64    0.188326     0.103100    0.085226   17.350948     2.709681
+  star           ⭐          3     1   64    0.120489     0.256222   -0.135733    9.774780    39.581772
+  moon           🌙          3     2   64    0.195753     0.171893    0.023860   17.667444    10.947768
+
+  aggregate (7 pairs): mean Mpt(emoji) = 0.164897, mean Mpt(spelled) = 0.174521, mean per-pair delta = -0.009624
+
+  interpretation key (per-token attention):
+    Mpt(emoji) ~= Mpt(spelled): attention matches meaning (no sink)
+    Mpt(emoji) >> Mpt(spelled): emoji draws attention beyond its meaning (sink signature)
+    Mpt(emoji) << Mpt(spelled): fragmented emoji is ignored relative to its words
+

@@ -1,0 +1,24 @@
+
+NARROW-SINK CHARACTERISATION  —  Qwen/Qwen2.5-0.5B
+structured probe, fixed 64-token far block; per-fragment head-aware reduction (05)
+one ordinary-token baseline; every condition placed on the same 2-axis map
+
+
+NARROW-SINK MAP  —  Qwen/Qwen2.5-0.5B
+bars: any sink needs peak_ratio >= 3; broad_share >= 0.6 -> BROAD; NARROW needs >= 1 extreme head (> 10x baseline)
+
+  condition                 peak_ratio  broad_share  extreme_count     class
+  --------------------------------------------------------------------------
+  BOS / first token             23.963        0.952            285     BROAD
+  punctuation                    2.028        0.455             16  NON-sink
+  emoji F0 9F lead (A)           1.614        0.560              2  NON-sink
+  E2 symbol lead (B)             1.038        0.485              2  NON-sink
+  ordinary word (R)              1.000        0.000              0  NON-sink
+  hex fragment (R)               0.591        0.137              6  NON-sink
+
+  READ [Qwen/Qwen2.5-0.5B]:
+    BOS lands BROAD; punctuation lands NON-sink; emoji F0 9F lands NON-sink
+    does BOS land BROAD and punctuation + emoji land NARROW? NO
+    emoji F0 9F vs punctuation: peak_ratio 1.61 vs 2.03; extreme_count 2 vs 16
+    NOTE: punctuation is NON-sink even under the narrow metric (no meaningful head-specific peak over an ordinary token).
+

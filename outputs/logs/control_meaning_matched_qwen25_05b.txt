@@ -1,0 +1,21 @@
+
+MEANING-MATCHED CONTROL  —  Qwen/Qwen2.5-0.5B
+structured probe, fixed far query block; attention scored per span token (M / |S|)
+
+  pair           emoji  |S_e| |S_s|  |Q|   Mpt_emoji  Mpt_spelled       delta   max_emoji  max_spelled
+  ----------------------------------------------------------------------------------------------------
+  thumbs up      👍          1     2   64    0.223587     0.144623    0.078964    7.075315     3.033212
+  rocket         🚀          1     1   64    0.284809     0.274038    0.010770    5.574177     5.004558
+  fire           🔥          1     1   64    0.279777     0.232611    0.047166    2.926825     4.105832
+  heart          ❤️         2     1   64    0.176648     0.164640    0.012008    4.774056     2.113889
+  smiling face   😀          1     3   64    0.261959     0.107600    0.154359    8.382514     1.097324
+  star           ⭐          1     1   64    0.208163     0.145907    0.062256    4.121604     4.014364
+  moon           🌙          1     1   64    0.329603     0.276557    0.053046    7.008377     4.191709
+
+  aggregate (7 pairs): mean Mpt(emoji) = 0.252078, mean Mpt(spelled) = 0.192282, mean per-pair delta = 0.059796
+
+  interpretation key (per-token attention):
+    Mpt(emoji) ~= Mpt(spelled): attention matches meaning (no sink)
+    Mpt(emoji) >> Mpt(spelled): emoji draws attention beyond its meaning (sink signature)
+    Mpt(emoji) << Mpt(spelled): fragmented emoji is ignored relative to its words
+

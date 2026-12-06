@@ -1,0 +1,23 @@
+
+VALUE-STATE DRAIN CHARACTERISATION  —  Qwen/Qwen2.5-0.5B  (qwen2)
+forward-hook value capture + output_attentions in ONE pass; structured probe, fixed far block
+
+
+VALUE-STATE DRAIN MAP  —  Qwen/Qwen2.5-0.5B
+L2 value-vector norm per layer per head; drain_ratio = value_norm(sink) / value_norm(ordinary word)
+  sink heads = heads attending > 3x the ordinary baseline to the F0 9F fragment (mean 36.3 of 336 cells)
+
+  quantity                                      value
+  ----------------------------------------------------
+  value_norm(sink F0 9F)                       6.2944
+  value_norm(ordinary word)                    6.7192
+  value_norm(BOS / first token)                1.7851
+  drain_ratio sink/ordinary (SINK heads)       0.9790
+  drain_ratio sink/ordinary (ALL heads)        0.9800
+  drain_ratio BOS/ordinary  (ALL heads)        0.3394
+
+  READ [Qwen/Qwen2.5-0.5B]:
+    calibration: BOS/ordinary = 0.339 << 1 — BOS is a value-state drain, as expected.
+    NOT a value-state drain: the emoji F0 9F fragment carries a normal-size value (sink-head drain_ratio 0.979 ~ 1), unlike BOS.
+    So it is an attention sink WITHOUT a value drain — a different mechanism from the BOS sink.
+

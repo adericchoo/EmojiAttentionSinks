@@ -1,0 +1,3 @@
+# Merged-lead-sweep run artifacts are regenerable; keep them out of git.
+*
+!.gitignore

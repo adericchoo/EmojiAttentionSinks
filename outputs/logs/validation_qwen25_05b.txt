@@ -1,0 +1,6 @@
+Validation suite:
+  [PASS] rows sum to 1: (0.9999997019767761, 1.000000238418579)
+  [PASS] causal mask holds: 0.0
+  [PASS] deterministic: 0.0
+
+ALL PASS

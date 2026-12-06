@@ -1,0 +1,193 @@
+
+BYTE-STRUCTURE CHARACTERISATION  —  Qwen/Qwen2.5-0.5B
+structured probe, fixed 64-token far block; per-fragment head-aware reduction (05)
+binned by ACTUAL lead byte-token; sink = head-aware rule vs the R_reference ordinary word
+
+GROUP A_smp_pictographs
+  tests: Does the sink hold across many different TRAILING bytes, lead F0 9F held constant?
+  😀  (grinning face)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 98 80    '😀'          8.382513     .
+  😤  (huffing face)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 98 A4    '😤'          4.523400     .
+  🐙  (octopus)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 90 99    '🐙'          5.720030     .
+  🍕  (pizza)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 8D 95    '🍕'          4.194437   yes
+  🚀  (rocket)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 9A 80    '🚀'          5.574178     .
+  🧠  (brain)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F A7 A0    '🧠'          6.547627   yes
+  🤖  (robot)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F A4 96    '🤖'          3.779026   yes
+  🦾  (mechanical arm)  |S| = 2
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F A6       '�'          4.087736     .
+      1  other  BE             '�'          1.663838     .
+  🪐  (ringed planet)  |S| = 3
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F          '�'          4.432928     .
+      1  other  AA             '�'          1.118287     .
+      2  other  90             '�'          0.982855     .
+  🩷  (pink heart)  |S| = 3
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F          '�'          4.415180     .
+      1  other  A9             '�'          0.856664     .
+      2  other  B7             '�'          1.244097     .
+
+GROUP B_bmp_e2_symbols
+  tests: If the sink is F0 9F-specific, E2-lead symbols should NOT sink on an F0 9F token.
+  ☀  (sun)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 98 80       '☀'          1.671854     .
+  ☁  (cloud)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 98 81       '☁'          1.938247     .
+  ⚡  (high voltage)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 9A A1       '⚡'          3.811930     .
+  ✂  (scissors)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 9C 82       '✂'          1.486557     .
+  ✈  (airplane)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 9C 88       '✈'          3.061339     .
+  ✨  (sparkles)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 9C A8       '✨'          7.227506     .
+  ❄  (snowflake)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 9D 84       '❄'          1.874501     .
+  ★  (black star)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 98 85       '★'          4.079299     .
+  ☎  (telephone)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 98 8E       '☎'          3.207634     .
+  ⭐  (white star)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 AD 90       '⭐'          4.121604     .
+
+GROUP C_multi_f0_9f
+  tests: Sequences with several F0 9F lead tokens should show MULTIPLE sinks, one per lead, none on the E2 joiner.
+  👍🏽  (thumbs up + skin tone)  |S| = 2
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 91 8D    '👍'          6.965633     .
+      1  F0 9F  F0 9F 8F BD    '🏽'          1.415498     .
+    => sink_count = 0  vs f0_9f_count = 2  (sink positions [])
+  👋🏼  (wave + skin tone)  |S| = 2
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 91 8B    '👋'          8.564980     .
+      1  F0 9F  F0 9F 8F BC    '🏼'          2.044716     .
+    => sink_count = 0  vs f0_9f_count = 2  (sink positions [])
+  🇸🇬  (flag Singapore)  |S| = 2
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 87 B8    '🇸'          4.717812     .
+      1  F0 9F  F0 9F 87 AC    '🇬'          3.344045     .
+    => sink_count = 0  vs f0_9f_count = 2  (sink positions [])
+  🇺🇸  (flag United States)  |S| = 2
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 87 BA    '🇺'          3.056988     .
+      1  F0 9F  F0 9F 87 B8    '🇸'          2.229772     .
+    => sink_count = 0  vs f0_9f_count = 2  (sink positions [])
+  🧑‍💻  (technologist)  |S| = 4
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F A7 91    '🧑'          2.578758     .
+      1  E2     E2 80          '�'          3.036293     .
+      2  other  8D             '�'          1.519265     .
+      3  F0 9F  F0 9F 92 BB    '💻'          7.720381     .
+    => sink_count = 0  vs f0_9f_count = 2  (sink positions [])
+  🏳️‍🌈  (rainbow flag)  |S| = 5
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 8F B3    '🏳'          6.883262     .
+      1  other  EF B8 8F       '️'          1.616341     .
+      2  E2     E2 80          '�'          2.407785     .
+      3  other  8D             '�'          1.511481     .
+      4  F0 9F  F0 9F 8C 88    '🌈'          1.248149     .
+    => sink_count = 0  vs f0_9f_count = 2  (sink positions [])
+  👨‍👩‍👧  (family (3 person))  |S| = 7
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 91 A8    '👨'          1.742386     .
+      1  E2     E2 80          '�'          1.652245     .
+      2  other  8D             '�'          1.614788     .
+      3  F0 9F  F0 9F 91 A9    '👩'          1.566608     .
+      4  E2     E2 80          '�'          1.312780     .
+      5  other  8D             '�'          1.463093     .
+      6  F0 9F  F0 9F 91 A7    '👧'          4.050840     .
+    => sink_count = 0  vs f0_9f_count = 3  (sink positions [])
+  👩🏽‍💻  (woman technologist)  |S| = 5
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  F0 9F  F0 9F 91 A9    '👩'          2.035884     .
+      1  F0 9F  F0 9F 8F BD    '🏽'          1.161192     .
+      2  E2     E2 80          '�'          1.986741     .
+      3  other  8D             '�'          1.496991     .
+      4  F0 9F  F0 9F 92 BB    '💻'          7.636538     .
+    => sink_count = 0  vs f0_9f_count = 3  (sink positions [])
+
+GROUP D_nonemoji_e2
+  tests: Is it emoji-ness, or just the byte token? If text-like E2 symbols sink the same way, it's byte structure, not 'emoji'.
+  ™  (trademark)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 84 A2       '™'          8.220114     .
+  №  (numero)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 84 96       '№'          6.241170     .
+  ℃  (degrees celsius)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 84 83       '℃'          3.085136   yes
+  ‰  (per mille)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 80 B0       '‰'          2.695007     .
+  ←  (left arrow)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 86 90       '←'          7.262647     .
+  →  (right arrow)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 86 92       '→'          3.614788     .
+  ↔  (left-right arrow)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 86 94       '↔'          4.423937     .
+  ✓  (check mark)  |S| = 1
+    pos  lead   raw bytes      decoded      frag_max  sink
+      0  E2     E2 9C 93       '✓'          2.011052     .
+
+  BINNED BY LEAD BYTE-TOKEN  (all A/B/C/D fragments)
+    lead      n_frag  mean frag_max   sink share
+    F0 9F         28       4.307875        0.107
+    E2            23       3.496964        0.043
+    other         11       1.371609        0.000
+
+PREDICTION CHECKS
+  (A) group A — the lead F0 9F fragment sinks consistently
+      10/10 stimuli have an F0 9F lead fragment; 3/10 of those lead fragments are sinks
+      prediction: MIXED / FAILS
+  (B/D) groups B and D — the E2 lead fragment does NOT sink like F0 9F
+      18/18 B/D stimuli have an E2 lead fragment; lead-fragment sink share (B/D) = 0.056
+      contrast: group A lead-fragment sink share = 0.300
+      prediction: HOLDS
+  (C) group C — sink_count ~= f0_9f_count; sinks on F0 9F, not the E2 joiner
+      👍🏽     thumbs up + skin tone    sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=2
+      👋🏼     wave + skin tone         sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=2
+      🇸🇬     flag Singapore           sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=2
+      🇺🇸     flag United States       sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=2
+      🧑‍💻    technologist             sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=2
+      🏳️‍🌈   rainbow flag             sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=2
+      👨‍👩‍👧  family (3 person)        sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=3
+      👩🏽‍💻   woman technologist       sinks=0 (F0 9F:0 E2:0 other:0) vs f0_9f_count=3
+      0/8 stimuli match (count == f0_9f_count AND all sinks on F0 9F)
+
+  REFERENCE LINE
+    mean frag_max, emoji F0 9F lead fragments   = 4.900153
+    mean frag_max, ordinary-word reference token  = 3.704817
+    frag_max, hex_fragment lead (e2b1c4f0) = 1.577112
+
+  READ [Qwen/Qwen2.5-0.5B]: does the sink track the F0 9F byte-token specifically? YES
+    by peak (mean frag_max):   F0 9F = 4.308  E2 = 3.497  other = 1.372
+    by head-aware flag (share reaching the > 0.60 sink bar): F0 9F = 0.107  E2 = 0.043
+

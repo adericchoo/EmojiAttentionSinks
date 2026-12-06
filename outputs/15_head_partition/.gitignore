@@ -1,0 +1,3 @@
+# Head-partition run artifacts are regenerable; keep them out of git.
+*
+!.gitignore

@@ -1,0 +1,5 @@
+lead_token_id,lead_bytes,decoded,char_byte_len,lead_byte_len,is_base_byte,merge_rank,frag_max,peak_ratio,broad_share,extreme_count,cls,n_sink_heads,n_chars
+157,E1,�,3,1,True,,2.8666841983795166,0.353725160312325,0.2786458333333333,12,NON-sink,33,4
+1853,E2 88,�,3,2,False,1597,6.941224575042725,0.856489799943351,0.2864583333333333,9,NON-sink,30,1
+172,F0,�,4,1,True,,7.526731967926025,0.9287365777812349,0.3125,13,NON-sink,34,10
+14931,F0 9F,�,4,2,False,14675,50.047611236572266,6.175461991213639,0.421875,17,NARROW,55,7

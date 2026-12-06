@@ -1,0 +1,86 @@
+
+PER-FRAGMENT BREAKDOWN  —  Qwen/Qwen2.5-0.5B
+same structured probe and fixed 64-token far block; attention per single span token
+
+  consistency check: max | sum_k frag - received | = 4.77e-07   [OK]
+
+  emoji 👍  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁĳį'           '👍'          0.223587   7.075315
+  spelled 'thumbs up'  (|S| = 2):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'thumbs'         'thumbs'     0.154796   6.004416
+      1  'Ġup'            ' up'        0.134450   2.070112
+  => thumbs up     hottest emoji frag by mean: pos 0 '👍' mean=0.223587 | by max: pos 0 max=7.075315 | hottest spelled token: pos 0 mean=0.154796 | Δ_maxfrag=+0.068791 | span-mean Mpt(emoji)=0.223587
+
+  emoji 🚀  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁļĢ'           '🚀'          0.284809   5.574178
+  spelled 'rocket'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'rocket'         'rocket'     0.274038   5.004558
+  => rocket        hottest emoji frag by mean: pos 0 '🚀' mean=0.284809 | by max: pos 0 max=5.574178 | hottest spelled token: pos 0 mean=0.274038 | Δ_maxfrag=+0.010770 | span-mean Mpt(emoji)=0.284809
+
+  emoji 🔥  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁĶ¥'           '🔥'          0.279777   2.926825
+  spelled 'fire'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'fire'           'fire'       0.232611   4.105832
+  => fire          hottest emoji frag by mean: pos 0 '🔥' mean=0.279777 | by max: pos 0 max=2.926825 | hottest spelled token: pos 0 mean=0.232611 | Δ_maxfrag=+0.047166 | span-mean Mpt(emoji)=0.279777
+
+  emoji ❤️  (|S| = 2):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'âĿ¤'            '❤'          0.224500   6.317318
+      1  'ï¸ı'            '️'          0.128796   3.230793
+  spelled 'heart'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'heart'          'heart'      0.164640   2.113889
+  => heart         hottest emoji frag by mean: pos 0 '❤' mean=0.224500 | by max: pos 0 max=6.317318 | hottest spelled token: pos 0 mean=0.164640 | Δ_maxfrag=+0.059860 | span-mean Mpt(emoji)=0.176648
+
+  emoji 😀  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁĺĢ'           '😀'          0.261959   8.382513
+  spelled 'smiling face'  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'sm'             'sm'         0.109496   2.482749
+      1  'iling'          'iling'      0.123495   0.793567
+      2  'Ġface'          ' face'      0.089809   1.228636
+  => smiling face  hottest emoji frag by mean: pos 0 '😀' mean=0.261959 | by max: pos 0 max=8.382513 | hottest spelled token: pos 1 mean=0.123495 | Δ_maxfrag=+0.138464 | span-mean Mpt(emoji)=0.261959
+
+  emoji ⭐  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'âŃĲ'            '⭐'          0.208163   4.121604
+  spelled 'star'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'star'           'star'       0.145907   4.014363
+  => star          hottest emoji frag by mean: pos 0 '⭐' mean=0.208163 | by max: pos 0 max=4.121604 | hottest spelled token: pos 0 mean=0.145907 | Δ_maxfrag=+0.062256 | span-mean Mpt(emoji)=0.208163
+
+  emoji 🌙  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁĮĻ'           '🌙'          0.329603   7.008377
+  spelled 'moon'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'moon'           'moon'       0.276557   4.191709
+  => moon          hottest emoji frag by mean: pos 0 '🌙' mean=0.329603 | by max: pos 0 max=7.008377 | hottest spelled token: pos 0 mean=0.276557 | Δ_maxfrag=+0.053046 | span-mean Mpt(emoji)=0.329603
+
+  AGGREGATE (per model)
+    mean hottest-fragment frag_mean (emoji) = 0.258914
+    mean span-mean Mpt            (emoji) = 0.252078
+    dilution factor (hottest / span-mean) = 1.03x
+    mean Δ_maxfrag across pairs            = +0.062908
+    winning fragment position tally (by frag_mean):
+      first : 7
+      middle: 0
+      last  : 0
+    winning fragment decoded identities:
+      '👍': 1
+      '🚀': 1
+      '🔥': 1
+      '❤': 1
+      '😀': 1
+      '⭐': 1
+      '🌙': 1
+
+  READ: hottest emoji fragment out-attracts the hottest token of its meaning on average: YES (mean Δ_maxfrag = +0.062908)
+

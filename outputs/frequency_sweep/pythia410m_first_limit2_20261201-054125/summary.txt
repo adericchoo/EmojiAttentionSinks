@@ -1,0 +1,64 @@
+DEVELOPMENT PILOT – not confirmatory results
+
+FREQUENCY SWEEP  —  EleutherAI/pythia-410m
+candidates from config\frequency_sweep_stimuli.yaml
+lead token only; fixed 64-token far block; first slot only; first 2 chars per group
+
+FREQUENCY PROXY  = BPE merge rank (id - 256). No external corpus is tokenised.
+   base-byte check: 243 of ids 0..255 decode to a single byte; ids 0..-1 are contiguous single bytes.
+   WARNING: the base-byte block is not exactly 0..255 for this tokenizer, so
+   'merge rank = id - 256' is an approximation. id < 256 is still treated as a
+   base byte; merged-token ranks are id - 256 and are comparable to each other.
+
+ordinary-word baseline from config\master_stimuli.yaml
+
+screened 20 candidates: 10 fragmented, 10 fully merged, 0 boundary-crossing
+
+FULLY MERGED  (one token = the whole character; no lead fragment, EXCLUDED from the correlation)
+   char bytes          len   lead id  merge rank  name
+   中    E4 B8 AD         3     13609       13353  cjk middle
+   的    E7 9A 84         3      5225        4969  cjk de
+   —    E2 80 94         3      1128         872  em dash
+   €    E2 82 AC         3     14507       14251  euro sign
+   é    C3 A9            2       860         604  latin e acute
+   ñ    C3 B1            2      6621        6365  latin n tilde
+   а    D0 B0            2      1152         896  cyrillic a
+   я    D1 8F            2      3504        3248  cyrillic ya
+   ا    D8 A7            2      3142        2886  arabic alef
+   ب    D8 A8            2     13621       13365  arabic beh
+   these are the high-frequency extreme: common characters merge, so there is no
+   lead fragment to sink. Reported here, not scored as sink strength 0.
+
+PER LEAD TOKEN  (fragmented chars, aggregated by lead token; cut-offs from the F0 control)
+   lead       decoded    char len base? merge rank  frag_max    class #sink hd #chars
+   E1         '�'               3   yes          -     2.983 NON-sink       43      2
+   F0         '�'               4   yes          -     7.008 NON-sink       42      6
+   F0 9F      '�'               4    no      14675    50.895   NARROW       62      2
+
+WITHIN-BYTE-LENGTH CONTRASTS  (frequency and length are confounded ACROSS bins,
+so the clean test is within a single byte-length: common lead vs rare lead)
+
+   3-byte characters (1 lead tokens):
+      E1       base-byte    frag_max   2.983  NON-sink (2 chars)
+      note: every lead here is a BASE BYTE (constant max frequency by construction),
+      so this bin can show length effects but NOT within-bin frequency variation.
+      Spearman not formed here (0 merged-lead tokens; needs >= 3)
+
+   4-byte characters (2 lead tokens):
+      F0       base-byte    frag_max   7.008  NON-sink (6 chars)
+      F0 9F    rank 14675   frag_max  50.895  NARROW   (2 chars)
+      Spearman not formed here (1 merged-lead tokens; needs >= 3)
+
+TIE-BACK
+   4-byte common lead F0 9F is NARROW; the rare 4-byte leads are ['NON-sink'] — the known narrow sink appears on the common lead and is weaker/absent on the rare leads.
+
+ONE-LINE READ
+   no byte-length bin had two merged-lead tokens to contrast; see the fully-merged category and the table.
+
+CAVEATS
+   - Pilot; descriptive only, no inferential test (consistent with the proposal's delta=0.05 note).
+   - Cut-offs (sink-head ratio, EXTREME_K, peak-ratio bar) are inherited from the F0 control and provisional.
+   - Frequency is the BPE merge-rank proxy; no corpus was tokenised.
+   - 'Fully merged, no lead fragment' is a reported category, not a zero in the correlation.
+
+wrote outputs\frequency_sweep\pythia410m_first_limit2_20261201-054125  (48 s)
