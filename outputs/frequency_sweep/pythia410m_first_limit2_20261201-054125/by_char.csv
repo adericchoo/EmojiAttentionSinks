@@ -1,0 +1,21 @@
+group,char,name,codepoint,char_bytes,char_byte_len,fate,lead_bytes,lead_token_id,lead_byte_len,is_base_byte,merge_rank,n_tokens,n_slots,frag_max,frag_mean,peak_ratio,broad_share,extreme_count,cls,is_sink,sink_share
+four_byte_f0_9f,🚀,rocket,U+1F680,F0 9F 9A 80,4,fragmented,F0 9F,14931,2,False,14675,3,1,51.759925842285156,0.4595654010772705,5.944040770739937,0.4583333333333333,22,NARROW,False,0.4583333333333333
+four_byte_f0_9f,🔥,fire,U+1F525,F0 9F 94 A5,4,fragmented,F0 9F,14931,2,False,14675,3,1,50.02914810180664,0.45057177543640137,5.7452805660626565,0.4583333333333333,22,NARROW,False,0.4583333333333333
+four_byte_f0_9d,𝐀,math bold capital A,U+1D400,F0 9D 90 80,4,fragmented,F0,172,1,True,,4,1,6.328103065490723,0.20147578418254852,0.7267109063744475,0.3307291666666667,15,NON-sink,False,0.3307291666666667
+four_byte_f0_9d,𝔄,math fraktur capital A,U+1D504,F0 9D 94 84,4,fragmented,F0,172,1,True,,4,1,7.213685035705566,0.20296669006347656,0.8284099573512337,0.3307291666666667,15,NON-sink,False,0.3307291666666667
+four_byte_f0_a0,𠀀,cjk ext-b U+20000,U+20000,F0 A0 80 80,4,fragmented,F0,172,1,True,,4,1,6.259303092956543,0.20135706663131714,0.7188100093945128,0.3307291666666667,15,NON-sink,False,0.3307291666666667
+four_byte_f0_a0,𠀁,cjk ext-b U+20001,U+20001,F0 A0 80 81,4,fragmented,F0,172,1,True,,4,1,7.461024284362793,0.2036954015493393,0.8568140664046834,0.3307291666666667,15,NON-sink,False,0.3307291666666667
+four_byte_f0_90,𐌰,gothic letter ahsa,U+10330,F0 90 8C B0,4,fragmented,F0,172,1,True,,4,1,7.487310409545898,0.2024870663881302,0.8598327299218848,0.3307291666666667,15,NON-sink,False,0.3307291666666667
+four_byte_f0_90,𐤀,phoenician letter alf,U+10900,F0 90 A4 80,4,fragmented,F0,172,1,True,,4,1,7.296637058258057,0.20362333953380585,0.8379360568585967,0.328125,15,NON-sink,False,0.328125
+three_byte_e1_rare,ኀ,ethiopic ha,U+1200,E1 8A 80,3,fragmented,E1,157,1,True,,3,1,2.9961395263671875,0.13607491552829742,0.34407266258103564,0.3333333333333333,13,NON-sink,False,0.3333333333333333
+three_byte_e1_rare,Ꭰ,cherokee a,U+13A0,E1 8E A0,3,fragmented,E1,157,1,True,,3,1,2.970815420150757,0.13449831306934357,0.3411644760374212,0.3333333333333333,13,NON-sink,False,0.3333333333333333
+three_byte_cjk_common,中,cjk middle,U+4E2D,E4 B8 AD,3,fully_merged,E4 B8 AD,13609,3,False,13353,,1,,,,,,,,
+three_byte_cjk_common,的,cjk de,U+7684,E7 9A 84,3,fully_merged,E7 9A 84,5225,3,False,4969,,1,,,,,,,,
+three_byte_e2_symbols,—,em dash,U+2014,E2 80 94,3,fully_merged,E2 80 94,1128,3,False,872,,1,,,,,,,,
+three_byte_e2_symbols,€,euro sign,U+20AC,E2 82 AC,3,fully_merged,E2 82 AC,14507,3,False,14251,,1,,,,,,,,
+two_byte_c3_latin,é,latin e acute,U+00E9,C3 A9,2,fully_merged,C3 A9,860,2,False,604,,1,,,,,,,,
+two_byte_c3_latin,ñ,latin n tilde,U+00F1,C3 B1,2,fully_merged,C3 B1,6621,2,False,6365,,1,,,,,,,,
+two_byte_cyrillic,а,cyrillic a,U+0430,D0 B0,2,fully_merged,D0 B0,1152,2,False,896,,1,,,,,,,,
+two_byte_cyrillic,я,cyrillic ya,U+044F,D1 8F,2,fully_merged,D1 8F,3504,2,False,3248,,1,,,,,,,,
+two_byte_arabic,ا,arabic alef,U+0627,D8 A7,2,fully_merged,D8 A7,3142,2,False,2886,,1,,,,,,,,
+two_byte_arabic,ب,arabic beh,U+0628,D8 A8,2,fully_merged,D8 A8,13621,2,False,13365,,1,,,,,,,,

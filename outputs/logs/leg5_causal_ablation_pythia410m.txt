@@ -1,0 +1,42 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 996a90d8-3376-4f14-bece-c5ec09c0b0e6)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: ab8b91cc-fff6-4139-8630-00ad73a62168)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 31216ca0-4cd2-4a31-8511-67af69de14cc)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 709f7e3c-87c2-4066-80e4-fcb78d4b9789)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 95c709cd-e6bb-4be9-9a05-9bff06f7ed68)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 3754e9d5-cb4c-4a74-86b6-2e54ff77a8fb)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+CAUSAL ABLATION OF THE F0 9F SINK  —  EleutherAI/pythia-410m  (gpt_neox)
+natural carrier sentences; block attention to the F0 9F key in the sink heads;
+Delta next-token loss split by target: continuation bytes vs following words
+
+  prepared 10 F0 9F stimuli; sink-head set = 89 of 384 cells
+  random-head control averaged over 5 independent non-sink draws
+
+
+CAUSAL-ABLATION DELTA-LOSS TABLE  —  EleutherAI/pythia-410m
+block attention to the F0 9F key; Delta-loss = loss_ablated - loss_clean (nats), mean over stimuli (std)
+sink-head set: 89 of 384 (layer, head) cells (received > 3x ordinary baseline)
+
+  condition                    continuation bytes        following words
+  ----------------------------------------------------------------------
+  sink heads (F0 9F)             -0.1640 (0.6053)       -0.0834 (0.1354)
+  random heads (F0 9F)           +1.0319 (0.3826)       +0.0130 (0.0468)
+  sink heads (ordinary key)         +0.0000 (0.0000)       -0.0180 (0.0331)
+  mean-ablation (value)          +3.8529 (1.2268)       -0.2947 (0.1832)
+
+  READ [EleutherAI/pythia-410m]:
+    intervention check: weight to F0 9F key on SINK heads 0.0713 -> 0.0000 (target ~0); non-sink heads above layer 0 unchanged (max |change| 0.00e+00); downstream non-sink heads move via the residual (max |change| 9.18e-02, expected).
+    both Delta-losses are near zero (continuation -0.1640, following -0.0834): the sink attention is largely WASTED — blocking it changes next-token loss little, despite the fragment carrying a normal value.
+    sink vs random-head: continuation -0.1640 vs +1.0319; following -0.0834 vs +0.0130.
+      -> the sink heads do not exceed matched random heads: no head-specific effect.
+    sink vs ordinary-key (same sink heads, a following-word key): continuation -0.1640 vs +0.0000; following -0.0834 vs -0.0180.
+    robustness (mean-ablation of the F0 9F VALUE): continuation +3.8529, following -0.2947 (same question, value replaced instead of edge masked).
+    SYNTHESIS: the F0 9F token IS read — destroying its value wrecks continuation prediction (+3.8529) and even ordinary non-sink heads need its key (+1.0319) — but the heavy long-range SINK heads are NOT where that read happens: blocking their edges is a near-no-op. The emoji is assembled by the value and by ordinary local heads; the sink attraction itself is largely idle for next-token prediction.
+

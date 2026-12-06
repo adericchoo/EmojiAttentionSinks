@@ -1,0 +1,40 @@
+{
+  "label": "DEVELOPMENT PILOT – not confirmatory results",
+  "model": "EleutherAI/pythia-410m",
+  "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+  "model_key": "primary",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "slots": "first",
+  "limit": 2,
+  "stimuli": {
+    "file": "config\\frequency_sweep_stimuli.yaml",
+    "sha256": "0ab9b1500d8ae3972d29e4f468446e49dec19b11ee18a57764e34e8c42b93be1"
+  },
+  "reference": "config\\master_stimuli.yaml",
+  "frequency_proxy": {
+    "base_bytes_single": 243,
+    "contiguous_from_zero": 0,
+    "mapping": "merge_rank = lead_id - 256 for lead_id >= 256"
+  },
+  "cutoffs": {
+    "sink_head_ratio": 3.0,
+    "extreme_k": 10.0,
+    "peak_ratio_sink_bar": 3.0,
+    "pass_bar": 0.6
+  },
+  "counts": {
+    "fragmented": 10,
+    "merged": 10,
+    "boundary": 0,
+    "lead_tokens": 3
+  },
+  "plot": "skipped: matplotlib unavailable (ModuleNotFoundError)",
+  "repo_commit": "dff0853aeb03d2998237a6db1faaa08f150ae84e",
+  "seconds": 46.3,
+  "versions": {
+    "torch": "2.5.1",
+    "transformers": "4.44.2",
+    "numpy": "1.26.4"
+  }
+}

@@ -1,0 +1,33 @@
+
+ATTENTION THEFT  —  Qwen/Qwen2.5-0.5B
+structured slot, fixed far block Q; every inserted condition token-count matched to the emoji
+primary comparison is emoji vs hex_match / word_match (same slot, same structure)
+
+  sink-head set (from 06): 34 of 336 (layer, head) cells
+
+  RUNG 1 — redistribution (received attention from Q to the TARGET token)
+    condition     target(sink)   target(all)   slot(sink)   slot(all)
+    -----------------------------------------------------------------
+    baseline          0.211072      0.162271          nan         nan
+    emoji             0.200860      0.160323     0.653476    0.245026
+    hex_match         0.209367      0.157970     0.368871    0.161758
+    word_match        0.208015      0.162829     0.272819    0.197547
+
+    theft = attn_target(matched) - attn_target(emoji)  (positive => emoji steals more)
+      vs word_match : sink heads +0.007155 | all heads +0.002506
+      vs hex_match  : sink heads +0.008507 | all heads -0.002353
+
+    READ [Qwen/Qwen2.5-0.5B] rung 1: does the emoji reduce TARGET attention MORE than a token-count-matched non-sink insertion?
+      YES — the emoji takes more off the target than both matched controls (sink-head theft +0.007155 vs word, +0.008507 vs hex).
+
+  RUNG 2 — locality (change in TARGET-neighbourhood attention vs baseline, by distance)
+    distance    emoji dChg(sink)  word dChg(sink)  emoji-word(sink)    n
+    --------------------------------------------------------------------
+    1-2                -0.013296        -0.006231         -0.007065   10
+    3-4                -0.010353        -0.004453         -0.005900   60
+    5-8                -0.006561        -0.002602         -0.003959   90
+    9-16               -0.005837        -0.002628         -0.003209  210
+
+    READ [Qwen/Qwen2.5-0.5B] rung 2: is the emoji-specific loss LOCAL (decays with distance) or FLAT (global)?
+      LOCAL (weak but consistent) — the emoji-specific loss is negative at every distance and decays monotonically from the slot (near -0.007065 -> far -0.003209, max 0.007065). Targeted theft, strongest next to the slot.
+

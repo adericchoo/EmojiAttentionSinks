@@ -1,0 +1,36 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: fbbd6e6d-266a-4ffa-bc99-512b3526eb94)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 21553aaf-fb4b-4480-997e-8d760a050f5c)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 6437ef8e-7664-4bee-8401-116442392e12)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: c9f33976-0ac3-454d-a95c-e7f3ab6a2820)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 64251a80-f519-4c79-8f76-5d04bd30ce4c)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 0596b02f-bba5-49e5-a6a3-e6026d2b5395)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+VALUE-STATE DRAIN CHARACTERISATION  —  EleutherAI/pythia-410m  (gpt_neox)
+forward-hook value capture + output_attentions in ONE pass; structured probe, fixed far block
+
+
+VALUE-STATE DRAIN MAP  —  EleutherAI/pythia-410m
+L2 value-vector norm per layer per head; drain_ratio = value_norm(sink) / value_norm(ordinary word)
+  sink heads = heads attending > 3x the ordinary baseline to the F0 9F fragment (mean 71.4 of 384 cells)
+
+  quantity                                      value
+  ----------------------------------------------------
+  value_norm(sink F0 9F)                       5.4408
+  value_norm(ordinary word)                    5.3650
+  value_norm(BOS / first token)                1.3033
+  drain_ratio sink/ordinary (SINK heads)       1.0834
+  drain_ratio sink/ordinary (ALL heads)        1.0393
+  drain_ratio BOS/ordinary  (ALL heads)        0.2975
+
+  READ [EleutherAI/pythia-410m]:
+    calibration: BOS/ordinary = 0.298 << 1 — BOS is a value-state drain, as expected.
+    NOT a value-state drain: the emoji F0 9F fragment carries a normal-size value (sink-head drain_ratio 1.083 ~ 1), unlike BOS.
+    So it is an attention sink WITHOUT a value drain — a different mechanism from the BOS sink.
+

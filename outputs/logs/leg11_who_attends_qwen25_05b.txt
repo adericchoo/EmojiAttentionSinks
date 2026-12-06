@@ -1,0 +1,42 @@
+
+WHO ATTENDS TO F0 9F (SOURCE SIDE)  —  Qwen/Qwen2.5-0.5B  (qwen2)
+clean captures; same stimuli and sink-head set as leg 10; no intervention
+
+  prepared 10 F0 9F stimuli; sink-head set = 121 of 336 cells
+
+
+WHO ATTENDS TO F0 9F  —  Qwen/Qwen2.5-0.5B  (clean, no intervention)
+sink-head set reused from leg 10: 121 of 336 cells
+
+  DISTANCE PROFILE — mean attention to the F0 9F key by query distance d = q - k
+     distance    sink mean    sink sd     non mean     non sd  n(head*q)
+    --------------------------------------------------------------------
+            0     0.122842   0.147041     0.168355   0.205384       3360
+            1     0.113623   0.163380     0.142554   0.192783       3360
+            2     0.097834   0.140268     0.085780   0.115098       3360
+          3-4     0.065696   0.093477     0.039147   0.057653       6720
+          5-8     0.051723   0.083423     0.020983   0.031647      13440
+         9-16     0.069495   0.107955     0.021316   0.036277       7056
+
+  REGION TABLE — mean attention to F0 9F, head group x query region (ties to leg 10's target split)
+    head group        continuation-byte q    following/distant q
+    ------------------------------------------------------------
+    sink                         0.075783               0.068519
+    non-sink                     0.133609               0.038387
+
+  TOP NON-SINK 'ASSEMBLY READERS' (highest near / continuation-byte attention to F0 9F)
+    layer  1 head 11   mean near attention = 0.909849
+    layer  0 head 11   mean near attention = 0.821976
+    layer  1 head  9   mean near attention = 0.730131
+    layer  3 head 11   mean near attention = 0.635926
+    layer  8 head  7   mean near attention = 0.619956
+    layer  1 head  8   mean near attention = 0.595442
+
+  READ [Qwen/Qwen2.5-0.5B]:
+    non-sink heads: continuation-byte attention 0.133609 vs following/distant 0.038387 -> PEAKED near (assembly read).
+    sink heads: continuation-byte attention 0.075783 vs following/distant 0.068519 -> broad / sustained at range.
+    long-range sink shape: CoV across far distances = 0.207 (<= 0.25) -> roughly UNIFORM, consistent with default 'parking' behaviour.
+    => CONFIRMS the decoupling: non-sink heads do a LOCAL functional read at the continuation bytes, while the sink heads hold a broad long-range attraction — the idle sink leg 10 could ablate with almost no loss change.
+
+  (matplotlib unavailable; table only, no figure saved)
+

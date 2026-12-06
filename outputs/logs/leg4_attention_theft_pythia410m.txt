@@ -1,0 +1,46 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: fc99d99a-85d1-4d40-8850-6330de445ec8)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 5bd72cdf-2a41-4dde-9498-ab503789c8a6)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: dfc16012-529a-40a4-831c-21108d2a1ac9)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 716772ab-5b34-45e5-aab7-2b7471ca4e9a)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 5c0d14f6-66ea-43a3-9544-d8ff10418112)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 113d8b56-8177-4155-b710-76b7ae98f467)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+ATTENTION THEFT  —  EleutherAI/pythia-410m
+structured slot, fixed far block Q; every inserted condition token-count matched to the emoji
+primary comparison is emoji vs hex_match / word_match (same slot, same structure)
+
+  sink-head set (from 06): 71 of 384 (layer, head) cells
+
+  RUNG 1 — redistribution (received attention from Q to the TARGET token)
+    condition     target(sink)   target(all)   slot(sink)   slot(all)
+    -----------------------------------------------------------------
+    baseline          0.135427      0.121320          nan         nan
+    emoji             0.131581      0.115290     2.237456    0.565283
+    hex_match         0.141171      0.119764     0.416182    0.242795
+    word_match        0.128913      0.113936     0.264146    0.244505
+
+    theft = attn_target(matched) - attn_target(emoji)  (positive => emoji steals more)
+      vs word_match : sink heads -0.002668 | all heads -0.001354
+      vs hex_match  : sink heads +0.009591 | all heads +0.004475
+
+    READ [EleutherAI/pythia-410m] rung 1: does the emoji reduce TARGET attention MORE than a token-count-matched non-sink insertion?
+      NO emoji-specific theft — the emoji is within the matched controls (sink-head theft -0.002668 vs word, +0.009591 vs hex). Any redistribution is explained by insertion length, not emoji-ness.
+
+  RUNG 2 — locality (change in TARGET-neighbourhood attention vs baseline, by distance)
+    distance    emoji dChg(sink)  word dChg(sink)  emoji-word(sink)    n
+    --------------------------------------------------------------------
+    1-2                -0.006648        -0.003080         -0.003568   10
+    3-4                -0.003229        -0.006092          0.002863   60
+    5-8                -0.005400        -0.004770         -0.000630   80
+    9-16               -0.003484        -0.003589          0.000104  200
+
+    READ [EleutherAI/pythia-410m] rung 2: is the emoji-specific loss LOCAL (decays with distance) or FLAT (global)?
+      NO emoji-specific loss at any distance — every emoji-minus-word change is within noise (|.| < 0.01); max 0.003568. No targeted theft (consistent with rung 1).
+

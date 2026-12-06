@@ -1,0 +1,38 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 63a65048-e362-492d-b04f-7db0fdf41e8f)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 7356c9ed-7edd-413b-bedb-dedcd98bad25)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: f27c1785-7d0a-4902-b47d-01c25d1fe72d)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: e9823b1b-c035-4d13-9f31-d97755b2b206)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 0a8afd2c-6b25-4a6b-9ee8-82033e191396)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: e7f62209-f4c6-457d-8512-d18782516b87)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+NARROW-SINK CHARACTERISATION  —  EleutherAI/pythia-410m
+structured probe, fixed 64-token far block; per-fragment head-aware reduction (05)
+one ordinary-token baseline; every condition placed on the same 2-axis map
+
+
+NARROW-SINK MAP  —  EleutherAI/pythia-410m
+bars: any sink needs peak_ratio >= 3; broad_share >= 0.6 -> BROAD; NARROW needs >= 1 extreme head (> 10x baseline)
+
+  condition                 peak_ratio  broad_share  extreme_count     class
+  --------------------------------------------------------------------------
+  BOS / first token              5.422        0.935            293     BROAD
+  emoji F0 9F lead (A)           4.468        0.479             23    NARROW
+  punctuation                    1.100        0.630             51     BROAD
+  ordinary word (R)              1.000        0.000              0  NON-sink
+  E2 symbol lead (B)             0.473        0.438             24  NON-sink
+  hex fragment (R)               0.114        0.237              7  NON-sink
+
+  READ [EleutherAI/pythia-410m]:
+    BOS lands BROAD; punctuation lands BROAD; emoji F0 9F lands NARROW
+    does BOS land BROAD and punctuation + emoji land NARROW? NO
+    emoji F0 9F vs punctuation: peak_ratio 4.47 vs 1.10; extreme_count 23 vs 51
+      -> emoji out-peaks punctuation; punctuation's higher extreme_count comes from near-zero-baseline heads (K x ~0), not a real peak, so peak_ratio is the sharper narrow-sink signal here.
+    NOTE: punctuation lands BROAD-but-weak (breadth over the bar, peak_ratio only 1.10), not a narrow peak like emoji.
+

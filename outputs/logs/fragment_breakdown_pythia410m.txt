@@ -1,0 +1,112 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 021e7a02-a148-4f39-841b-4e174ae62e94)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 8a261e9f-631a-4662-98a0-1cc332c9281a)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 62126b87-00f8-49fa-a062-78e2fe4f80b4)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 705ae244-50c1-4353-919d-c0c3045d8a1c)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 6e2d6337-d755-46a5-8cc8-5f21d8ba5129)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))"), '(Request ID: 84ba9733-5f01-4d8a-8014-39d13b1ebf24)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+PER-FRAGMENT BREAKDOWN  —  EleutherAI/pythia-410m
+same structured probe and fixed 64-token far block; attention per single span token
+
+  consistency check: max | sum_k frag - received | = 3.81e-06   [OK]
+
+  emoji 👍  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁ'             '�'          0.449919  51.307156
+      1  'ĳ'              '�'          0.034866   1.545358
+      2  'į'              '�'          0.072386   2.067018
+  spelled 'thumbs up'  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'th'             'th'         0.101655   9.412962
+      1  'umbs'           'umbs'       0.139417   2.589577
+      2  'Ġup'            ' up'        0.103589   1.122357
+  => thumbs up     hottest emoji frag by mean: pos 0 '�' mean=0.449919 | by max: pos 0 max=51.307156 | hottest spelled token: pos 1 mean=0.139417 | Δ_maxfrag=+0.310502 | span-mean Mpt(emoji)=0.185724
+
+  emoji 🚀  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁ'             '�'          0.459565  51.759926
+      1  'ļ'              '�'          0.027500   0.629919
+      2  'Ģ'              '�'          0.085310   2.145542
+  spelled 'rocket'  (|S| = 2):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'rock'           'rock'       0.150550  14.992268
+      1  'et'             'et'         0.260306  19.679396
+  => rocket        hottest emoji frag by mean: pos 0 '�' mean=0.459565 | by max: pos 0 max=51.759926 | hottest spelled token: pos 1 mean=0.260306 | Δ_maxfrag=+0.199260 | span-mean Mpt(emoji)=0.190792
+
+  emoji 🔥  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁ'             '�'          0.450572  50.029148
+      1  'Ķ'              '�'          0.029708   1.456481
+      2  '¥'              '�'          0.091909   4.261583
+  spelled 'fire'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'fire'           'fire'       0.223081  25.507812
+  => fire          hottest emoji frag by mean: pos 0 '�' mean=0.450572 | by max: pos 0 max=50.029148 | hottest spelled token: pos 0 mean=0.223081 | Δ_maxfrag=+0.227491 | span-mean Mpt(emoji)=0.190729
+
+  emoji ❤️  (|S| = 6):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'â'              '�'          0.146707   5.042182
+      1  'Ŀ'              '�'          0.039192   1.036190
+      2  '¤'              '�'          0.156293  15.230349
+      3  'ï'              '�'          0.048395   3.946141
+      4  '¸'              '�'          0.018399   0.692998
+      5  'ı'              '�'          0.085824   4.445087
+  spelled 'heart'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'heart'          'heart'      0.147035   6.840303
+  => heart         hottest emoji frag by mean: pos 2 '�' mean=0.156293 | by max: pos 2 max=15.230349 | hottest spelled token: pos 0 mean=0.147035 | Δ_maxfrag=+0.009258 | span-mean Mpt(emoji)=0.082468
+
+  emoji 😀  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁ'             '�'          0.451433  50.866280
+      1  'ĺ'              '�'          0.028325   0.597215
+      2  'Ģ'              '�'          0.085219   2.165291
+  spelled 'smiling face'  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'sm'             'sm'         0.086708   3.084394
+      1  'iling'          'iling'      0.141373   4.730930
+      2  'Ġface'          ' face'      0.081218   0.802967
+  => smiling face  hottest emoji frag by mean: pos 0 '�' mean=0.451433 | by max: pos 0 max=50.866280 | hottest spelled token: pos 1 mean=0.141373 | Δ_maxfrag=+0.310059 | span-mean Mpt(emoji)=0.188326
+
+  emoji ⭐  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'â'              '�'          0.162025   5.067514
+      1  'Ń'              '�'          0.085937  20.697483
+      2  'Ĳ'              '�'          0.113506   8.622089
+  spelled 'star'  (|S| = 1):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'star'           'star'       0.256222  39.581772
+  => star          hottest emoji frag by mean: pos 0 '�' mean=0.162025 | by max: pos 1 max=20.697483 | hottest spelled token: pos 0 mean=0.256222 | Δ_maxfrag=-0.094197 | span-mean Mpt(emoji)=0.120489
+
+  emoji 🌙  (|S| = 3):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'ðŁ'             '�'          0.464971  52.772778
+      1  'Į'              '�'          0.034142   0.760143
+      2  'Ļ'              '�'          0.088146   2.505173
+  spelled 'moon'  (|S| = 2):
+    pos  raw token        decoded     frag_mean   frag_max
+      0  'm'              'm'          0.115538   1.175935
+      1  'oon'            'oon'        0.228248  21.895540
+  => moon          hottest emoji frag by mean: pos 0 '�' mean=0.464971 | by max: pos 0 max=52.772778 | hottest spelled token: pos 1 mean=0.228248 | Δ_maxfrag=+0.236722 | span-mean Mpt(emoji)=0.195753
+
+  AGGREGATE (per model)
+    mean hottest-fragment frag_mean (emoji) = 0.370683
+    mean span-mean Mpt            (emoji) = 0.164897
+    dilution factor (hottest / span-mean) = 2.25x
+    mean Δ_maxfrag across pairs            = +0.171299
+    winning fragment position tally (by frag_mean):
+      first : 6
+      middle: 1
+      last  : 0
+    winning fragment decoded identities:
+      '�': 7
+
+  READ: hottest emoji fragment out-attracts the hottest token of its meaning on average: YES (mean Δ_maxfrag = +0.171299)
+

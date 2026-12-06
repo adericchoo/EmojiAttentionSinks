@@ -1,0 +1,55 @@
+C:\Users\aderi\anaconda3\envs\eas\Lib\site-packages\transformers\tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: 3bbc7cee-a69b-4e8b-a26b-8b089dd2484b)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: 4ff1d186-21cd-410c-8d55-9f79ad54c44e)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: c0f88dfd-8649-4429-bd6a-4cbad225e36b)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: 1376fe01-4412-445b-8221-6745c390d9ba)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: 20083779-297a-413b-948d-3f76cb2476b4)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: f4559c36-92ac-4015-975f-99bd33ba86ed)')' thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f/generation_config.json
+
+WHO ATTENDS TO F0 9F (SOURCE SIDE)  —  EleutherAI/pythia-410m  (gpt_neox)
+clean captures; same stimuli and sink-head set as leg 10; no intervention
+
+  prepared 10 F0 9F stimuli; sink-head set = 89 of 384 cells
+
+
+WHO ATTENDS TO F0 9F  —  EleutherAI/pythia-410m  (clean, no intervention)
+sink-head set reused from leg 10: 89 of 384 cells
+
+  DISTANCE PROFILE — mean attention to the F0 9F key by query distance d = q - k
+     distance    sink mean    sink sd     non mean     non sd  n(head*q)
+    --------------------------------------------------------------------
+            0     0.106234   0.174622     0.074296   0.116782       3840
+            1     0.057849   0.127500     0.122980   0.244389       3840
+            2     0.168176   0.248203     0.117599   0.194735       3840
+          3-4     0.081304   0.174401     0.029815   0.065993       7680
+          5-8     0.060507   0.155188     0.010496   0.019694      15360
+         9-16     0.094694   0.205134     0.009111   0.018631      14208
+
+  REGION TABLE — mean attention to F0 9F, head group x query region (ties to leg 10's target split)
+    head group        continuation-byte q    following/distant q
+    ------------------------------------------------------------
+    sink                         0.113013               0.077835
+    non-sink                     0.120289               0.013951
+
+  TOP NON-SINK 'ASSEMBLY READERS' (highest near / continuation-byte attention to F0 9F)
+    layer  1 head  9   mean near attention = 0.930883
+    layer  1 head  6   mean near attention = 0.867410
+    layer  5 head  5   mean near attention = 0.850971
+    layer  0 head  0   mean near attention = 0.825128
+    layer  5 head 15   mean near attention = 0.750617
+    layer  3 head  3   mean near attention = 0.740771
+
+  READ [EleutherAI/pythia-410m]:
+    non-sink heads: continuation-byte attention 0.120289 vs following/distant 0.013951 -> PEAKED near (assembly read).
+    sink heads: continuation-byte attention 0.113013 vs following/distant 0.077835 -> broad / sustained at range.
+    long-range sink shape: CoV across far distances = 0.312 (> 0.25) -> structured / peaked, not a flat park.
+    => CONFIRMS the decoupling: non-sink heads do a LOCAL functional read at the continuation bytes, while the sink heads hold a broad long-range attraction — the idle sink leg 10 could ablate with almost no loss change.
+
+  (matplotlib unavailable; table only, no figure saved)
+
