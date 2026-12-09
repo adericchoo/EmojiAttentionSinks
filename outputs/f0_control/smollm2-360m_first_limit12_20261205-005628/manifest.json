@@ -1,0 +1,73 @@
+{
+  "label": "DEVELOPMENT PILOT – not confirmatory results",
+  "model": "HuggingFaceTB/SmolLM2-360M",
+  "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "model_key": "smollm2-360m",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "slots": "first",
+  "limit": 12,
+  "stimuli": {
+    "file": "config\\master_stimuli.yaml",
+    "sha256": "127964904a31637f3d81f53ab45e974a504078e87b6e01168218d27595588f2e"
+  },
+  "control": {
+    "file": "config\\f0_control_stimuli.yaml",
+    "sha256": "c92cada0d8f76739ea7cb0e48b2ed9a7013ec069ffae9f645cdaacbbda7b2a14",
+    "version_id": "f0-control-v1.0",
+    "status": "draft_for_team_review",
+    "content_sha256": "bcacf3bd878245818cd3966c9af54a92bf55bb178fb04b358e4d65aeca4c3332"
+  },
+  "bars": {
+    "sink_head_ratio": 3.0,
+    "pass_bar": 0.6,
+    "extreme_k": 10.0,
+    "similar_bar_provisional": 0.8,
+    "low_bar_provisional": 0.5
+  },
+  "n_items": {
+    "A": 12,
+    "E1": 12,
+    "E2": 12
+  },
+  "identity": {
+    "slot": "label/pos24",
+    "reference": "🌀",
+    "diffs": {
+      "A": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "E1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "repo_commit": "dff0853aeb03d2998237a6db1faaa08f150ae84e",
+  "seconds": 30.0,
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.57.6",
+    "numpy": "1.26.4"
+  }
+}

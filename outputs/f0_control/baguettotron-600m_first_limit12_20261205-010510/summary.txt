@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  PleIAs/baguettotron-600m
+A and R from config\master_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [30634]  tokens [2, 3]
+   E1  measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [30634]  tokens [3]
+   E2  measured  12  in comparison  12   lead bytes ['F0', 'F0 9D']  lead token IDs [174, 7767]  tokens [2, 4]
+   A and E1 share lead token ID: [30634]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A    11 items in slot label/pos24: max difference 5.00e-01  -> NOT identical
+   E1   12 items in slot label/pos24: max difference 5.00e-01  -> NOT identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A     12         6.099 ± 0.022            0.000           1.77        0.250        8  NON-sink
+   E1    12         6.193 ± 0.026            0.000           1.80        0.251        8  NON-sink
+   E2    12         6.249 ± 0.153            0.000           1.71        0.262        1  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A     45 of 768 heads
+   E1    45 of 768 heads
+   E2     9 of 768 heads
+   A vs E1: 45 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 1.000
+   A vs E2: 2 heads in both; 0.044 of A's sink heads are also E2's; Jaccard 0.038
+   E1 vs E2: 2 heads in both; 0.044 of E1's sink heads are also E2's; Jaccard 0.038
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [45, 46]
+   A   1.2525 ± 0.0057
+   E1  1.2641 ± 0.0041   = 1.01 of A
+   E2  0.2653 ± 0.0009   = 0.21 of A
+   ordinary-word baseline on the same heads: 0.1653
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   no call: A is classified as NON-sink in this model
+
+wrote outputs\f0_control\baguettotron-600m_first_limit12_20261205-010510  (65 s)

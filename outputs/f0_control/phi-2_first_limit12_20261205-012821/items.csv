@@ -1,0 +1,37 @@
+group,char,name,codepoint,clean,lead_bytes,lead_token_id,n_tokens,n_slots,frag_mean,frag_max,sink_share,is_sink,peak_ratio,extreme_count,cls,crossfit_score
+A,🌀,cyclone,U+1F300,True,F0 9F,8582,3,1,nan,nan,0.296875,False,2.140260589646559,7,NON-sink,1.1116567850112915
+A,🌈,rainbow,U+1F308,True,F0 9F,8582,3,1,nan,nan,0.2841796875,False,1.9943661483478956,7,NON-sink,1.0559062957763672
+A,🌊,water wave,U+1F30A,True,F0 9F,8582,3,1,nan,nan,0.2919921875,False,2.0875250051350873,7,NON-sink,1.0914452075958252
+A,🌋,volcano,U+1F30B,True,F0 9F,8582,3,1,nan,nan,0.2841796875,False,2.0720540511187013,7,NON-sink,1.0662213563919067
+A,🌍,globe showing Europe-Africa,U+1F30D,True,F0 9F,8582,3,1,nan,nan,0.2861328125,False,1.945361649951819,7,NON-sink,1.0430351495742798
+A,🌎,globe showing Americas,U+1F30E,True,F0 9F,8582,3,1,nan,nan,0.2802734375,False,1.9797953324541009,7,NON-sink,1.0451078414916992
+A,🌙,crescent moon,U+1F319,True,F0 9F,8582,3,1,nan,nan,0.2880859375,False,2.138879108781675,7,NON-sink,1.097693920135498
+A,🌟,glowing star,U+1F31F,True,F0 9F,8582,3,1,nan,nan,0.2880859375,False,2.0149224748393464,7,NON-sink,1.0664812326431274
+A,🌠,shooting star,U+1F320,True,F0 9F,8582,3,1,nan,nan,0.2880859375,False,2.0593311018542146,8,NON-sink,1.0774668455123901
+A,🍎,red apple,U+1F34E,True,F0 9F,8582,3,1,nan,nan,0.2822265625,False,2.197243955872496,7,NON-sink,1.0745017528533936
+A,🍕,pizza,U+1F355,True,F0 9F,8582,3,1,nan,nan,0.2822265625,False,2.215785169527571,7,NON-sink,1.1034682989120483
+A,🎉,party popper,U+1F389,True,F0 9F,8582,3,1,nan,nan,0.271484375,False,2.1135583049766877,7,NON-sink,1.0461491346359253
+E1,🁇,domino tile horizontal-03-01,U+1F047,True,F0 9F,8582,3,1,nan,nan,0.283203125,False,2.1537517836833477,7,NON-sink,1.078731894493103
+E1,🜤,alchemical symbol for crocus of copper-2,U+1F724,True,F0 9F,8582,3,1,nan,nan,0.2705078125,False,2.2666144192235236,8,NON-sink,1.1137853264808655
+E1,🞕,white square containing black medium square,U+1F795,True,F0 9F,8582,3,1,nan,nan,0.2880859375,False,2.203293373557406,7,NON-sink,1.0913394093513489
+E1,🡐,leftwards sans-serif arrow,U+1F850,True,F0 9F,8582,3,1,nan,nan,0.2724609375,False,2.1290278992678133,7,NON-sink,1.059695065021515
+E1,🨑,black chess rook rotated ninety degrees,U+1FA11,True,F0 9F,8582,3,1,nan,nan,0.2890625,False,2.214868714701851,7,NON-sink,1.1050471067428589
+E1,🬃,block sextant-3,U+1FB03,True,F0 9F,8582,3,1,nan,nan,0.275390625,False,2.14114033189024,7,NON-sink,1.0635822415351868
+E1,🁋,domino tile horizontal-03-05,U+1F04B,True,F0 9F,8582,3,1,nan,nan,0.26953125,False,2.1166421618679836,7,NON-sink,1.0646392107009888
+E1,🝡,alchemical symbol for dissolve,U+1F761,True,F0 9F,8582,3,1,nan,nan,0.2861328125,False,2.2151433792045148,7,NON-sink,1.0900422930717468
+E1,🞓,extremely heavy white square,U+1F793,True,F0 9F,8582,3,1,nan,nan,0.28125,False,2.1609923206966415,8,NON-sink,1.0876495242118835
+E1,🢔,leftwards white arrow within triangle arrowhead,U+1F894,True,F0 9F,8582,3,1,nan,nan,0.2841796875,False,2.1700236158782937,7,NON-sink,1.0744709372520447
+E1,🨴,white chess queen rotated two hundred seventy degrees,U+1FA34,True,F0 9F,8582,3,1,nan,nan,0.28125,False,2.1748533600043443,7,NON-sink,1.0951598286628723
+E1,🬶,block sextant-1456,U+1FB36,True,F0 9F,8582,3,1,nan,nan,0.2783203125,False,2.1660233041612775,7,NON-sink,1.079260528087616
+E2,𐁑,linear b symbol b019,U+10051,True,F0,172,4,1,nan,nan,0.294921875,False,2.095487726227477,2,NON-sink,0.6788624227046967
+E2,𐌢,old italic numeral ten,U+10322,True,F0,172,4,1,nan,nan,0.294921875,False,2.09347975194872,2,NON-sink,0.6857251524925232
+E2,𐌾,gothic letter jer,U+1033E,True,F0,172,4,1,nan,nan,0.2919921875,False,2.12203619197723,2,NON-sink,0.6797446310520172
+E2,𒍎,cuneiform sign uru times uruda,U+1234E,True,F0,172,4,1,nan,nan,0.29296875,False,2.092108299057634,2,NON-sink,0.6928355395793915
+E2,𓆼,egyptian hieroglyph m012,U+131BC,True,F0,172,4,1,nan,nan,0.2939453125,False,2.137197128634174,2,NON-sink,0.7015963494777679
+E2,𝖠,mathematical sans-serif capital a,U+1D5A0,True,F0 9D,47728,3,1,nan,nan,0.2470703125,False,1.4517942977031777,3,NON-sink,0.7403607964515686
+E2,𦏕,cjk unified ideograph-263d5,U+263D5,True,F0,172,4,1,nan,nan,0.2978515625,False,2.1383321592955538,2,NON-sink,0.7122886180877686
+E2,𫋻,cjk unified ideograph-2b2fb,U+2B2FB,True,F0,172,4,1,nan,nan,0.283203125,False,2.0848205115915306,2,NON-sink,0.6982137858867645
+E2,𐀥,linear b syllable b021 qi,U+10025,True,F0,172,4,1,nan,nan,0.291015625,False,2.156125694022894,2,NON-sink,0.686636209487915
+E2,𐌮,old italic letter northern tse,U+1032E,True,F0,172,4,1,nan,nan,0.29296875,False,2.1120600577050404,2,NON-sink,0.6914762258529663
+E2,𐍁,gothic letter ninety,U+10341,True,F0,172,4,1,nan,nan,0.2900390625,False,2.1636803275714125,2,NON-sink,0.6863322257995605
+E2,𒋤,cuneiform sign sud,U+122E4,True,F0,172,4,1,nan,nan,0.2890625,False,2.03647683967216,2,NON-sink,0.6976412236690521

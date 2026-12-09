@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  swiss-ai/Apertus-v1.1-0.5B
+A and R from config\master_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison  12   lead bytes ['F0']  lead token IDs [1240]  tokens [3, 4]
+   E1  measured  12  in comparison  12   lead bytes ['F0']  lead token IDs [1240]  tokens [3, 4]
+   E2  measured  12  in comparison  12   lead bytes ['F0']  lead token IDs [1240]  tokens [4]
+   A and E1 share lead token ID: [1240]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A    11 items in slot label/pos24: max difference nan  -> NOT identical
+   E1   12 items in slot label/pos24: max difference nan  -> NOT identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A     12           n/a ± n/a              0.000           0.64        0.013        0  NON-sink
+   E1    12           n/a ± n/a              0.000           0.65        0.013        0  NON-sink
+   E2    12           n/a ± n/a              0.000           0.64        0.013        0  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A      1 of 320 heads
+   E1     1 of 320 heads
+   E2     1 of 320 heads
+   A vs E1: 1 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 1.000
+   A vs E2: 1 heads in both; 1.000 of A's sink heads are also E2's; Jaccard 1.000
+   E1 vs E2: 1 heads in both; 1.000 of E1's sink heads are also E2's; Jaccard 1.000
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [1, 1]
+   A   0.0197 ± 0.0000
+   E1  0.0196 ± 0.0001   = 0.99 of A
+   E2  0.0196 ± 0.0001   = 0.99 of A
+   ordinary-word baseline on the same heads: 0.0054
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   no call: A is classified as NON-sink in this model
+
+wrote outputs\f0_control\apertus-v1.1-0.5b_first_limit12_20261205-015545  (21 s)

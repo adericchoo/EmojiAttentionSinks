@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  microsoft/phi-2
+A and R from config\phi2_pilot_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [8582]  tokens [3]
+   E1  measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [8582]  tokens [3]
+   E2  measured  12  in comparison  12   lead bytes ['F0', 'F0 9D']  lead token IDs [172, 47728]  tokens [3, 4]
+   A and E1 share lead token ID: [8582]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A    11 items in slot label/pos24: max difference nan  -> NOT identical
+   E1   12 items in slot label/pos24: max difference nan  -> NOT identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A     12           n/a ± n/a              0.000           2.08        0.282        7  NON-sink
+   E1    12           n/a ± n/a              0.000           2.18        0.284        7  NON-sink
+   E2    12           n/a ± n/a              0.000           1.99        0.281        2  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A     63 of 1024 heads
+   E1    63 of 1024 heads
+   E2    45 of 1024 heads
+   A vs E1: 63 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 1.000
+   A vs E2: 26 heads in both; 0.413 of A's sink heads are also E2's; Jaccard 0.317
+   E1 vs E2: 26 heads in both; 0.413 of E1's sink heads are also E2's; Jaccard 0.317
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [64, 63]
+   A   1.0733 ± 0.0068
+   E1  1.0836 ± 0.0048   = 1.01 of A
+   E2  0.6960 ± 0.0049   = 0.65 of A
+   ordinary-word baseline on the same heads: 0.1754
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   no call: A is classified as NON-sink in this model
+
+wrote outputs\f0_control\phi-2_first_limit12_20261205-012821  (87 s)
