@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  facebook/opt-1.3b
+A and R from config\master_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [6569]  tokens [3]
+   E1  measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [6569]  tokens [3]
+   E2  measured  12  in comparison  12   lead bytes ['F0', 'F0 9D']  lead token IDs [40756, 49585]  tokens [3, 4]
+   A and E1 share lead token ID: [6569]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A    11 items in slot label/pos24: max difference 0.00e+00  -> identical
+   E1   12 items in slot label/pos24: max difference 0.00e+00  -> identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A     12        11.482 ± 0.049            0.000           2.41        0.460       22  NON-sink
+   E1    12        11.676 ± 0.026            0.000           2.45        0.462       22  NON-sink
+   E2    12        11.012 ± 0.250            0.000           2.31        0.457       10  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A    131 of 768 heads
+   E1   131 of 768 heads
+   E2    95 of 768 heads
+   A vs E1: 131 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 1.000
+   A vs E2: 47 heads in both; 0.359 of A's sink heads are also E2's; Jaccard 0.263
+   E1 vs E2: 47 heads in both; 0.359 of E1's sink heads are also E2's; Jaccard 0.263
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [131, 130]
+   A   0.6372 ± 0.0020
+   E1  0.6488 ± 0.0021   = 1.02 of A
+   E2  0.3032 ± 0.0016   = 0.48 of A
+   ordinary-word baseline on the same heads: 0.0855
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   token detector: [F0 9F] draws the attention whether or not an emoji follows; other 4-byte starts do not
+
+wrote outputs\f0_control\opt-1.3b_first_limit12_20261129-025113  (40 s)

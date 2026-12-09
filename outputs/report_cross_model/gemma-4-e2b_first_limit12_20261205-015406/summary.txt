@@ -1,0 +1,35 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  google/gemma-4-E2B
+A and R from config\master_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison   0   lead bytes []  lead token IDs []  tokens []
+   E1  measured  12  in comparison   0   lead bytes []  lead token IDs []  tokens []
+   E2  measured  12  in comparison  12   lead bytes ['F0', 'F0 92 8B A4', 'F0 92 8D 8E', 'F0 9D 96 A0']  lead token IDs [478, 250625, 253078, 255850]  tokens [1, 4]
+   A and E1 share lead token ID: NO (check the tokenizer)
+   left out (lead token does not fit the group): A 🌀 [F0 9F 8C 80], A 🌈 [F0 9F 8C 88], A 🌊 [F0 9F 8C 8A], A 🌋 [F0 9F 8C 8B], A 🌍 [F0 9F 8C 8D], A 🌎 [F0 9F 8C 8E], A 🌙 [F0 9F 8C 99], A 🌟 [F0 9F 8C 9F], A 🌠 [F0 9F 8C A0], A 🍎 [F0 9F 8D 8E], A 🍕 [F0 9F 8D 95], A 🎉 [F0 9F 8E 89], E1 🁇 [F0], E1 🜤 [F0], E1 🞕 [F0], E1 🡐 [F0], E1 🨑 [F0], E1 🬃 [F0], E1 🁋 [F0], E1 🝡 [F0], E1 🞓 [F0], E1 🢔 [F0], E1 🨴 [F0], E1 🬶 [F0]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   skipped: no A item with a [F0 9F] lead in this model
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A      0  (none)
+   E1     0  (none)
+   E2    12         3.759 ± 0.438            0.083           0.67        0.389        3  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   E2    12 of 280 heads
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   skipped: needs at least 2 A items with a [F0 9F] lead and a sink head in each half
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   no call: a ratio could not be computed
+
+wrote outputs\f0_control\gemma-4-e2b_first_limit12_20261205-015406  (216 s)

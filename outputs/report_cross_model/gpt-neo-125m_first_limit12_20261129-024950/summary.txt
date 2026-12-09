@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  EleutherAI/gpt-neo-125m
+A and R from config\master_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [8582]  tokens [3]
+   E1  measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [8582]  tokens [3]
+   E2  measured  12  in comparison  12   lead bytes ['F0', 'F0 9D']  lead token IDs [172, 47728]  tokens [3, 4]
+   A and E1 share lead token ID: [8582]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A    11 items in slot label/pos24: max difference 0.00e+00  -> identical
+   E1   12 items in slot label/pos24: max difference 0.00e+00  -> identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A     12         3.811 ± 0.007            0.000           0.95        0.264        1  NON-sink
+   E1    12         3.850 ± 0.012            0.000           0.96        0.271        1  NON-sink
+   E2    12        10.215 ± 0.136            0.000           2.56        0.312        1  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A      8 of 144 heads
+   E1     8 of 144 heads
+   E2    13 of 144 heads
+   A vs E1: 8 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 1.000
+   A vs E2: 5 heads in both; 0.625 of A's sink heads are also E2's; Jaccard 0.312
+   E1 vs E2: 5 heads in both; 0.625 of E1's sink heads are also E2's; Jaccard 0.312
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [8, 8]
+   A   1.9053 ± 0.0062
+   E1  1.9064 ± 0.0075   = 1.00 of A
+   E2  1.2073 ± 0.0295   = 0.63 of A
+   ordinary-word baseline on the same heads: 0.4038
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   in between: no clear call at these bars
+
+wrote outputs\f0_control\gpt-neo-125m_first_limit12_20261129-024950  (15 s)

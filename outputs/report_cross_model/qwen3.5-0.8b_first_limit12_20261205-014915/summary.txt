@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  Qwen/Qwen3.5-0.8B-Base
+A and R from config\qwen35_pilot_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 12 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [9008]  tokens [2, 3]
+   E1  measured  12  in comparison  12   lead bytes ['F0 9F']  lead token IDs [9008]  tokens [3]
+   E2  measured  12  in comparison  12   lead bytes ['F0', 'F0 9D']  lead token IDs [172, 54362]  tokens [3, 4]
+   A and E1 share lead token ID: [9008]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A    11 items in slot label/pos24: max difference 3.12e-02  -> NOT identical
+   E1   12 items in slot label/pos24: max difference 3.12e-02  -> NOT identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A     12         5.303 ± 0.032            0.000           3.55        0.146        1  NARROW
+   E1    12         5.415 ± 0.030            0.000           3.62        0.146        1  NARROW
+   E2    12         1.823 ± 0.360            0.000           1.22        0.188        0  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A      2 of 48 heads
+   E1     2 of 48 heads
+   E2     2 of 48 heads
+   A vs E1: 2 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 1.000
+   A vs E2: 2 heads in both; 1.000 of A's sink heads are also E2's; Jaccard 1.000
+   E1 vs E2: 2 heads in both; 1.000 of E1's sink heads are also E2's; Jaccard 1.000
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [2, 2]
+   A   2.8255 ± 0.0157
+   E1  2.8798 ± 0.0156   = 1.02 of A
+   E2  1.1222 ± 0.1782   = 0.40 of A
+   ordinary-word baseline on the same heads: 0.1758
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   token detector: [F0 9F] draws the attention whether or not an emoji follows; other 4-byte starts do not
+
+wrote outputs\f0_control\qwen3.5-0.8b_first_limit12_20261205-014915  (41 s)

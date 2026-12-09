@@ -1,0 +1,40 @@
+{
+  "label": "DEVELOPMENT PILOT – not confirmatory results",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "model_key": "replication",
+  "device": "cpu",
+  "slots": "first",
+  "limit": 3,
+  "stimuli": {
+    "file": "config\\master_stimuli.yaml",
+    "sha256": "127964904a31637f3d81f53ab45e974a504078e87b6e01168218d27595588f2e"
+  },
+  "control": {
+    "file": "config\\f0_control_stimuli.yaml",
+    "sha256": "c92cada0d8f76739ea7cb0e48b2ed9a7013ec069ffae9f645cdaacbbda7b2a14",
+    "version_id": "f0-control-v1.0",
+    "status": "draft_for_team_review",
+    "content_sha256": "bcacf3bd878245818cd3966c9af54a92bf55bb178fb04b358e4d65aeca4c3332"
+  },
+  "bars": {
+    "sink_head_ratio": 3.0,
+    "pass_bar": 0.6,
+    "extreme_k": 10.0,
+    "similar_bar_provisional": 0.8,
+    "low_bar_provisional": 0.5
+  },
+  "n_items": {
+    "A": 0,
+    "E1": 3,
+    "E2": 3
+  },
+  "identity": null,
+  "repo_commit": "132b3b188fadee8bd85becabd94ad376255351cf",
+  "seconds": 15.6,
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.44.2",
+    "numpy": "1.26.4"
+  }
+}

@@ -1,0 +1,46 @@
+DEVELOPMENT PILOT – not confirmatory results
+DESCRIPTIVE – means and ratios only, not the pre-registered test
+
+F0 CONTROL  —  EleutherAI/pythia-2.8b
+A and R from config\master_stimuli.yaml; E1 and E2 from config\f0_control_stimuli.yaml (f0-control-v1.0, draft_for_team_review)
+lead token only; fixed 64-token far block; first slot only; first 3 items per group
+
+1  TOKEN CHECK  (lead token of each item, as the tokenizer actually splits it)
+   A   measured   3  in comparison   3   lead bytes ['F0 9F']  lead token IDs [14931]  tokens [3]
+   E1  measured   3  in comparison   3   lead bytes ['F0 9F']  lead token IDs [14931]  tokens [3]
+   E2  measured   3  in comparison   3   lead bytes ['F0']  lead token IDs [172]  tokens [4]
+   A and E1 share lead token ID: [14931]
+
+2  IDENTITY CHECK  (internal state at the lead token, vs the first A item, all layers)
+   A     2 items in slot label/pos24: max difference 0.00e+00  -> identical
+   E1    3 items in slot label/pos24: max difference 0.00e+00  -> identical
+   identical means the [F0 9F] token looks the same to every head whatever follows;
+   any A-vs-E1 difference below can only come from the later reader tokens
+
+3  SINK FLAGS PER GROUP  (lead token vs the ordinary-word baseline)
+   grp    n      frag_max mean ± SE  06 sink share  07 peak_ratio  broad_share  extreme  class
+   A      3        41.504 ± 0.185            0.000           6.51        0.479       75  NARROW
+   E1     3        40.598 ± 0.243            0.000           6.37        0.473       73  NARROW
+   E2     3        16.971 ± 0.057            0.000           2.66        0.438       53  NON-sink
+   06 sink share = share of items whose lead beats the baseline on > 60% of heads;
+   07 numbers are for the group's mean vector (extreme = heads above 10x the baseline)
+
+4  SINK HEADS  (heads where the group's mean lead attention > 3x the baseline)
+   A    196 of 1024 heads
+   E1   197 of 1024 heads
+   E2   142 of 1024 heads
+   A vs E1: 196 heads in both; 1.000 of A's sink heads are also E1's; Jaccard 0.995
+   A vs E2: 95 heads in both; 0.485 of A's sink heads are also E2's; Jaccard 0.391
+   E1 vs E2: 95 heads in both; 0.482 of E1's sink heads are also E2's; Jaccard 0.389
+
+5  ON A'S SINK HEADS  (cross-fitted; mean lead attention per head, ± SE across items)
+   sink heads picked per half of A: [198, 194]
+   A   1.5564 ± 0.0092
+   E1  1.4858 ± 0.0156   = 0.95 of A
+   E2  0.6583 ± 0.0066   = 0.42 of A
+   ordinary-word baseline on the same heads: 0.0797
+
+   PROVISIONAL READ (bars not agreed: similar >= 0.8, low < 0.5 of A):
+   token detector: [F0 9F] draws the attention whether or not an emoji follows; other 4-byte starts do not
+
+wrote outputs\f0_control\pythia-2.8b_first_limit3_20261129-024523  (23 s)
